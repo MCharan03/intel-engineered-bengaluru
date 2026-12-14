@@ -1,0 +1,211 @@
+{
+  "blender": "5.3.1",
+  "assets": [
+    {
+      "name": "cement_bag",
+      "status": "exported",
+      "source_format": "glTF 1K",
+      "output": "assets\\district\\blender\\cement_bag_optimized.glb",
+      "bytes": 2357348,
+      "source_triangles": 844,
+      "optimized_triangles": 547,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "cement_bag_LOD1",
+          "ratio": 0.5,
+          "triangles": 273
+        },
+        {
+          "name": "cement_bag_LOD2",
+          "ratio": 0.2,
+          "triangles": 108
+        }
+      ],
+      "uv": {
+        "cement_bag": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    },
+    {
+      "name": "painted_wooden_bench",
+      "status": "exported",
+      "source_format": "glTF 1K",
+      "output": "assets\\district\\blender\\painted_wooden_bench_optimized.glb",
+      "bytes": 2780564,
+      "source_triangles": 630,
+      "optimized_triangles": 409,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "painted_wooden_bench_LOD1",
+          "ratio": 0.5,
+          "triangles": 204
+        },
+        {
+          "name": "painted_wooden_bench_LOD2",
+          "ratio": 0.2,
+          "triangles": 81
+        }
+      ],
+      "uv": {
+        "painted_wooden_bench": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    },
+    {
+      "name": "plastic_crate_01",
+      "status": "exported",
+      "source_format": "glTF 1K",
+      "output": "assets\\district\\blender\\plastic_crate_01_optimized.glb",
+      "bytes": 3622544,
+      "source_triangles": 18320,
+      "optimized_triangles": 11908,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "plastic_crate_01_LOD1",
+          "ratio": 0.5,
+          "triangles": 5954
+        },
+        {
+          "name": "plastic_crate_01_LOD2",
+          "ratio": 0.2,
+          "triangles": 2381
+        }
+      ],
+      "uv": {
+        "plastic_crate_01": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    },
+    {
+      "name": "wooden_crate_02",
+      "status": "exported",
+      "source_format": "glTF 1K",
+      "output": "assets\\district\\blender\\wooden_crate_02_optimized.glb",
+      "bytes": 1539944,
+      "source_triangles": 5176,
+      "optimized_triangles": 3363,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "wooden_crate_02_crate_LOD1",
+          "ratio": 0.5,
+          "triangles": 1459
+        },
+        {
+          "name": "wooden_crate_02_crate_LOD2",
+          "ratio": 0.2,
+          "triangles": 582
+        },
+        {
+          "name": "wooden_crate_02_lid_LOD1",
+          "ratio": 0.5,
+          "triangles": 221
+        },
+        {
+          "name": "wooden_crate_02_lid_LOD2",
+          "ratio": 0.2,
+          "triangles": 88
+        }
+      ],
+      "uv": {
+        "wooden_crate_02_crate": "validated_existing",
+        "wooden_crate_02_lid": "validated_existing"
+      },
+      "baked_materials": 2,
+      "bake_size": 1024
+    },
+    {
+      "name": "concrete_road_barrier",
+      "status": "exported",
+      "source_format": "glTF 1K",
+      "output": "assets\\district\\blender\\concrete_road_barrier_optimized.glb",
+      "bytes": 4230100,
+      "source_triangles": 60928,
+      "optimized_triangles": 39602,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "concrete_road_barrier_LOD1",
+          "ratio": 0.5,
+          "triangles": 19801
+        },
+        {
+          "name": "concrete_road_barrier_LOD2",
+          "ratio": 0.2,
+          "triangles": 7919
+        }
+      ],
+      "uv": {
+        "concrete_road_barrier": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    },
+    {
+      "name": "shrub_02",
+      "status": "exported",
+      "source_format": "glTF 1K",
+      "output": "assets\\district\\blender\\shrub_02_optimized.glb",
+      "bytes": 2027280,
+      "source_triangles": 27254,
+      "optimized_triangles": 17714,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "shrub_02_a_LOD1",
+          "ratio": 0.5,
+          "triangles": 2465
+        },
+        {
+          "name": "shrub_02_a_LOD2",
+          "ratio": 0.2,
+          "triangles": 986
+        },
+        {
+          "name": "shrub_02_b_LOD1",
+          "ratio": 0.5,
+          "triangles": 1703
+        },
+        {
+          "name": "shrub_02_b_LOD2",
+          "ratio": 0.2,
+          "triangles": 681
+        },
+        {
+          "name": "shrub_02_c_LOD1",
+          "ratio": 0.5,
+          "triangles": 3001
+        },
+        {
+          "name": "shrub_02_c_LOD2",
+          "ratio": 0.2,
+          "triangles": 1200
+        },
+        {
+          "name": "shrub_02_d_LOD1",
+          "ratio": 0.5,
+          "triangles": 1685
+        },
+        {
+          "name": "shrub_02_d_LOD2",
+          "ratio": 0.2,
+          "triangles": 673
+        }
+      ],
+      "uv": {
+        "shrub_02_a": "validated_existing",
+        "shrub_02_b": "validated_existing",
+        "shrub_02_c": "validated_existing",
+        "shrub_02_d": "validated_existing"
+      },
+      "baked_materials": 4,
+      "bake_size": 1024
+    }
+  ]
+}

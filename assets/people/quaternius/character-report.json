@@ -1,0 +1,123 @@
+{
+  "source": "D:\\intel engineeried bengaluru\\assets\\people\\npc_source\\quaternius-source\\Animated Human.blend",
+  "armature": "Human Armature",
+  "bones": 41,
+  "bone_names": [
+    "Hips",
+    "Spine",
+    "Spine1",
+    "Spine2",
+    "Neck",
+    "Head",
+    "HeadTop_End",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandThumb4",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandIndex4",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandThumb4",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandIndex4",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "LeftToe_End",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase",
+    "RightToe_End"
+  ],
+  "height_m": 5.2594,
+  "normalization_scale": 0.32703,
+  "meshes": [
+    {
+      "name": "Human_Mesh",
+      "vertices": 791,
+      "triangles": 1578,
+      "vertex_groups": 34,
+      "weighted_vertices": 791,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    }
+  ],
+  "actions": [
+    {
+      "name": "ArmatureAction.002",
+      "start": 0.0,
+      "end": 15.199993133544922,
+      "duration_seconds": 0.633
+    },
+    {
+      "name": "Death",
+      "start": 0.0,
+      "end": 84.79999542236328,
+      "duration_seconds": 3.533
+    },
+    {
+      "name": "Idle",
+      "start": 0.0,
+      "end": 240.0,
+      "duration_seconds": 10.0
+    },
+    {
+      "name": "Jump",
+      "start": 0.0,
+      "end": 24.0,
+      "duration_seconds": 1.0
+    },
+    {
+      "name": "Punch",
+      "start": 0.0,
+      "end": 24.799991607666016,
+      "duration_seconds": 1.033
+    },
+    {
+      "name": "Run",
+      "start": 0.0,
+      "end": 15.199993133544922,
+      "duration_seconds": 0.633
+    },
+    {
+      "name": "Walk",
+      "start": 0.0,
+      "end": 24.799991607666016,
+      "duration_seconds": 1.033
+    },
+    {
+      "name": "Working",
+      "start": 0.0,
+      "end": 154.39999389648438,
+      "duration_seconds": 6.433
+    }
+  ],
+  "exported_clips": {
+    "idle": "Idle",
+    "run": "Run",
+    "walk": "Walk",
+    "work": "Working"
+  },
+  "runtime_model": "animated-human-character.glb",
+  "runtime_scale": 1.0,
+  "normalized_height_m": 1.72,
+  "lod1": "animated-human-character-lod1.glb",
+  "runtime": "Panda3D Direct.Actor using animated glTF/GLB bundles",
+  "license": "CC0; Quaternius Animated Human via OpenGameArt"
+}

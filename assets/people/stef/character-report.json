@@ -1,0 +1,208 @@
+{
+  "source": "D:\\intel engineeried bengaluru\\assets\\people\\npc_source\\stef_source\\npc girl stef!.blend",
+  "armature": "rig npcstef",
+  "bones": 60,
+  "bone_names": [
+    "pelvis",
+    "hip.L",
+    "legup.L",
+    "leglo.L",
+    "hip.R",
+    "legup.R",
+    "leglo.R",
+    "master",
+    "waist",
+    "torso",
+    "collar",
+    "neck",
+    "head",
+    "mouth",
+    "Bone.008",
+    "Bone.009",
+    "Bone.011",
+    "Bone.013",
+    "Bone",
+    "Bone.001",
+    "Bone.002",
+    "Bone.003",
+    "Bone.004",
+    "Bone.005",
+    "shoulder.L",
+    "armup.L",
+    "armlo.L",
+    "shoulder.R",
+    "armup.R",
+    "armlo.R",
+    "ikhand.L",
+    "hand.L",
+    "f1.L",
+    "f2.L",
+    "f1.L.002",
+    "f2.L.002",
+    "f1.L.004",
+    "f2.L.004",
+    "poleelbo.L",
+    "rollfinger.L",
+    "rollf.L",
+    "ikfoot.L",
+    "foot1.L",
+    "foot2.L",
+    "poleknee.L",
+    "ikhand.R",
+    "hand.R",
+    "f1.R",
+    "f2.R",
+    "f1.R.002",
+    "f2.R.002",
+    "f1.R.004",
+    "f2.R.004",
+    "poleelbo.R",
+    "rollfinger.R",
+    "rollf.R",
+    "ikfoot.R",
+    "foot1.R",
+    "foot2.R",
+    "poleknee.R"
+  ],
+  "height_m": 3.1453,
+  "normalization_scale": 0.54685,
+  "meshes": [
+    {
+      "name": "ear.002",
+      "vertices": 22,
+      "triangles": 40,
+      "vertex_groups": 46,
+      "weighted_vertices": 22,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    },
+    {
+      "name": "eye.002",
+      "vertices": 65,
+      "triangles": 112,
+      "vertex_groups": 46,
+      "weighted_vertices": 65,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    },
+    {
+      "name": "headHDfem.001",
+      "vertices": 394,
+      "triangles": 744,
+      "vertex_groups": 46,
+      "weighted_vertices": 394,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    },
+    {
+      "name": "eye",
+      "vertices": 65,
+      "triangles": 112,
+      "vertex_groups": 46,
+      "weighted_vertices": 65,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    },
+    {
+      "name": "ear",
+      "vertices": 22,
+      "triangles": 40,
+      "vertex_groups": 46,
+      "weighted_vertices": 22,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    },
+    {
+      "name": "cheek",
+      "vertices": 236,
+      "triangles": 368,
+      "vertex_groups": 46,
+      "weighted_vertices": 236,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    },
+    {
+      "name": "shoes2",
+      "vertices": 212,
+      "triangles": 368,
+      "vertex_groups": 46,
+      "weighted_vertices": 212,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    },
+    {
+      "name": "super ladyarms",
+      "vertices": 1232,
+      "triangles": 2450,
+      "vertex_groups": 46,
+      "weighted_vertices": 1232,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    },
+    {
+      "name": "girl jeans1",
+      "vertices": 679,
+      "triangles": 1295,
+      "vertex_groups": 46,
+      "weighted_vertices": 679,
+      "unweighted_vertices": 0,
+      "groups_without_bone": []
+    }
+  ],
+  "actions": [
+    {
+      "name": "idol",
+      "start": 0.0,
+      "end": 121.0,
+      "duration_seconds": 5.042
+    },
+    {
+      "name": "sitidol",
+      "start": 0.0,
+      "end": 110.0,
+      "duration_seconds": 4.583
+    },
+    {
+      "name": "storeidol",
+      "start": 0.0,
+      "end": 59.0,
+      "duration_seconds": 2.458
+    },
+    {
+      "name": "storetalk",
+      "start": 0.0,
+      "end": 59.0,
+      "duration_seconds": 2.458
+    },
+    {
+      "name": "talk",
+      "start": 0.0,
+      "end": 76.0,
+      "duration_seconds": 3.167
+    },
+    {
+      "name": "walk",
+      "start": 0.0,
+      "end": 59.0,
+      "duration_seconds": 2.458
+    },
+    {
+      "name": "yay",
+      "start": 0.0,
+      "end": 120.0,
+      "duration_seconds": 5.0
+    }
+  ],
+  "exported_clips": {
+    "idle": "idol",
+    "sit": "sitidol",
+    "talk": "storetalk",
+    "walk": "walk"
+  },
+  "runtime_model": "stef-character.glb",
+  "runtime_scale": 1.0,
+  "normalized_height_m": 1.72,
+  "lod1": "stef-character-lod1.glb",
+  "runtime": "Panda3D Direct.Actor using animated glTF/GLB bundles",
+  "license": "CC0; OpenGameArt npc girl Stef by supersteve"
+}

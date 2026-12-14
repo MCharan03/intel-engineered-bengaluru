@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 MCharan03
+Copyright (c) 2026 The INTEL Engineered BENGALURU project authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Scope of this licence
+
+This licence covers the source code of the INTEL Engineered BENGALURU project
+written for this project. It does not cover third-party components. Their terms
+are listed in NOTICE.md and they take precedence for the files they cover.
+
+The flood forecast model weights in scientific/ were produced by this project
+from synthetic simulation scenarios. They are distributed under this licence.
+

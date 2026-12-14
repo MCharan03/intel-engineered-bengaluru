@@ -1,0 +1,140 @@
+{
+  "blender": "5.3.1",
+  "assets": [
+    {
+      "name": "indian-auto-rickshaw",
+      "status": "exported",
+      "source_format": "GLB",
+      "output": "assets\\vehicles\\blender\\indian-auto-rickshaw_optimized.glb",
+      "bytes": 1856400,
+      "source_triangles": 19616,
+      "optimized_triangles": 12749,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "indian-auto-rickshaw_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6374
+        },
+        {
+          "name": "indian-auto-rickshaw_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2549
+        }
+      ],
+      "uv": {
+        "indian-auto-rickshaw_Mesh": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    },
+    {
+      "name": "low-poly-auto-rickshaw",
+      "status": "exported",
+      "source_format": "GLB",
+      "output": "assets\\vehicles\\blender\\low-poly-auto-rickshaw_optimized.glb",
+      "bytes": 1939388,
+      "source_triangles": 19018,
+      "optimized_triangles": 12360,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "low-poly-auto-rickshaw_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6180
+        },
+        {
+          "name": "low-poly-auto-rickshaw_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2472
+        }
+      ],
+      "uv": {
+        "low-poly-auto-rickshaw_Mesh": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    },
+    {
+      "name": "low-poly-city-bus",
+      "status": "exported",
+      "source_format": "GLB",
+      "output": "assets\\vehicles\\blender\\low-poly-city-bus_optimized.glb",
+      "bytes": 1710336,
+      "source_triangles": 19654,
+      "optimized_triangles": 12774,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "low-poly-city-bus_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6387
+        },
+        {
+          "name": "low-poly-city-bus_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2554
+        }
+      ],
+      "uv": {
+        "low-poly-city-bus_Mesh": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    },
+    {
+      "name": "low-poly-sedan",
+      "status": "exported",
+      "source_format": "GLB",
+      "output": "assets\\vehicles\\blender\\low-poly-sedan_optimized.glb",
+      "bytes": 1640756,
+      "source_triangles": 19548,
+      "optimized_triangles": 12706,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "low-poly-sedan_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6352
+        },
+        {
+          "name": "low-poly-sedan_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2541
+        }
+      ],
+      "uv": {
+        "low-poly-sedan_Mesh": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    },
+    {
+      "name": "low-poly-scooter",
+      "status": "exported",
+      "source_format": "GLB",
+      "output": "assets\\vehicles\\blender\\low-poly-scooter_optimized.glb",
+      "bytes": 1751896,
+      "source_triangles": 19894,
+      "optimized_triangles": 12930,
+      "reduction_ratio": 0.65,
+      "lods": [
+        {
+          "name": "low-poly-scooter_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6465
+        },
+        {
+          "name": "low-poly-scooter_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2586
+        }
+      ],
+      "uv": {
+        "low-poly-scooter_Mesh": "validated_existing"
+      },
+      "baked_materials": 1,
+      "bake_size": 1024
+    }
+  ]
+}

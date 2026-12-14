@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTEL Engineered BENGALURU — an engineering game for a flooded city</title>
+<meta name="description" content="A third-person engineering game set in a Bengaluru-inspired district. Measured Intel OpenVINO inference, a numerical flood solver and honest limits.">
+<meta property="og:title" content="INTEL Engineered BENGALURU">
+<meta property="og:description" content="Engineer the city. Change its future. Windows build, measured on Intel integrated graphics.">
+<meta property="og:image" content="assets/shots/02-street-exploration.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305141a'/%3E%3Cpath d='M6 22c4-10 10-12 20-8' stroke='%2385edc7' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="brand-mark"></span>ENGINEERED BENGALURU</a>
+  <nav>
+    <a href="#gameplay">Gameplay</a>
+    <a href="#technology">Technology</a>
+    <a href="#science">Science</a>
+    <a href="#download">Download</a>
+  </nav>
+  <a class="nav-cta" href="#download">Get the build</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Intel hackathon build · Windows x64 · offline</p>
+      <h1>Engineer the city.<br><em>Change its future.</em></h1>
+      <p class="lede">
+        A third-person engineering game set in a Bengaluru-inspired district. Walk the
+        lake road, meet the residents, scan the drains and spend a fixed budget of works
+        credits before the monsoon arrives. Every flood number is computed by a 15 × 15
+        numerical solver and a local OpenVINO surrogate.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download">Download for Windows</a>
+        <a class="btn btn-ghost" href="#gameplay">Watch the 2-minute demo</a>
+      </div>
+      <ul class="badges">
+        <li>Intel iGPU rendering</li>
+        <li>OpenVINO 2026.5.0</li>
+        <li>44 automated tests</li>
+        <li>No network needed</li>
+      </ul>
+    </div>
+    <figure class="hero-shot">
+      <img src="assets/shots/02-street-exploration.jpg" alt="Lake Road at dawn with the market street, a city bus and pedestrians." width="1600" height="900">
+      <figcaption>Lake Road at dawn. The district is hand-built and Bengaluru-inspired.</figcaption>
+    </figure>
+  </section>
+
+  <section class="strip">
+    <div class="stat"><span class="stat-value">107</span><span class="stat-label">mean FPS at 1600 × 900</span></div>
+    <div class="stat"><span class="stat-value">73.3</span><span class="stat-label">FPS 1% low</span></div>
+    <div class="stat"><span class="stat-value">0.38<span class="unit">ms</span></span><span class="stat-label">CPU inference median</span></div>
+    <div class="stat"><span class="stat-value">5.8<span class="unit">mm</span></span><span class="stat-label">model vs solver MAE</span></div>
+  </section>
+
+  <section class="section" id="gameplay">
+    <div class="section-head">
+      <h2>The game</h2>
+      <p>Three sites, three residents, one budget. Fund two works and live with the third decision you did not make.</p>
+    </div>
+    <div class="steps">
+      <article><span class="step-n">01</span><h3>Walk and inspect</h3><p>Meet the flower seller, the bus conductor and the lake steward. Scan each site to compare the district against a simulated storm.</p></article>
+      <article><span class="step-n">02</span><h3>Decide</h3><p>Clear the inlet, retrofit the crossing or plant a retention garden. Costs are 35, 40 and 30 credits from a fixed 80.</p></article>
+      <article><span class="step-n">03</span><h3>Compare futures</h3><p>Switch between the original district and your funded district in the same storm, from the same camera.</p></article>
+    </div>
+
+    <figure class="video">
+      <video controls preload="metadata" playsinline poster="assets/video/gameplay-poster.jpg">
+        <source src="assets/video/gameplay.mp4" type="video/mp4">
+        Your browser does not support video playback. Download the file: assets/video/gameplay.mp4
+      </video>
+      <figcaption>Full playthrough, 2:01, 1280 × 720 at 30 fps with stereo game audio. Captured from the verified release build.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section alt" id="technology">
+    <div class="section-head">
+      <h2>The Intel laboratory</h2>
+      <p>Press Tab in the field to open the NADI Intelligence Centre. It shows real hardware, a real solver and a real inference run.</p>
+    </div>
+
+    <div class="split">
+      <figure class="shot">
+        <img src="assets/shots/09-intel-telemetry-heatmap.jpg" alt="Laboratory screen with hardware telemetry on the left and a 15 by 15 flood depth heat map in the centre." width="1600" height="900" loading="lazy">
+        <figcaption>Live telemetry, the 15 × 15 depth field and the measured inference panel.</figcaption>
+      </figure>
+      <div class="split-copy">
+        <h3>Measured, not claimed</h3>
+        <p>Rendering runs on Intel integrated graphics. Inference runs on the OpenVINO device you choose, and the screen always names it. Nothing on that panel is a recorded number.</p>
+        <table class="data">
+          <caption>Batch size one, warm request reuse, 24 runs after one cold call</caption>
+          <thead><tr><th>Device</th><th>Cold</th><th>Median</th><th>P95</th></tr></thead>
+          <tbody>
+            <tr><td>Intel Core i7-13650HX CPU</td><td>3.20 ms</td><td><strong>0.253 ms</strong></td><td>0.323 ms</td></tr>
+            <tr><td>Intel RaptorLake-S iGPU</td><td>1.34 ms</td><td><strong>0.404 ms</strong></td><td>0.744 ms</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The integrated GPU is slower here. The game says so and does not claim a speedup. With rendering on the same GPU, the in-game panel measures 0.156 ms on the CPU and 4.10 ms on the iGPU.</p>
+      </div>
+    </div>
+
+    <div class="split reverse">
+      <figure class="shot">
+        <img src="assets/shots/10-intervention-sandbox.jpg" alt="Engineering sandbox with funded works, remaining credits and the measured change in peak depth and flooded area." width="1600" height="900" loading="lazy">
+        <figcaption>Sandbox funding with the paired solver result. The story budget is untouched.</figcaption>
+      </figure>
+      <div class="split-copy">
+        <h3>An honest sandbox</h3>
+        <p>Judges can fund any works and see the paired solver result for the same storm: peak depth, waterlogged area and the percentage change. A small change is normal, because the works act on a few cells.</p>
+        <p>Key <code>4</code> switches CPU and iGPU, <code>R</code> re-runs inference, <code>6</code> opens the model card, <code>J</code> runs the eight-step guided demonstration.</p>
+      </div>
+    </div>
+
+    <figure class="video narrow">
+      <video controls preload="metadata" playsinline poster="assets/video/tech-poster.jpg">
+        <source src="assets/video/tech-demo.mp4" type="video/mp4">
+        Your browser does not support video playback. Download the file: assets/video/tech-demo.mp4
+      </video>
+      <figcaption>Intel technology demonstration, 1:19. CPU and iGPU inference, the depth field, the solver comparison and the sandbox.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="science">
+    <div class="section-head">
+      <h2>Science and limits</h2>
+      <p>The model is a proxy. It is useful for teaching decisions, not for forecasting a real storm.</p>
+    </div>
+    <div class="science-grid">
+      <div>
+        <h3>How a scenario runs</h3>
+        <ol class="list">
+          <li>Rainfall is spread over a fixed three-hour storm across a 15 × 15 grid of 44 m × 124 m.</li>
+          <li>Each cell infiltrates, drains and passes water downhill; lake cells act as outlets.</li>
+          <li>A 12-channel fully convolutional network, 77,409 parameters, estimates the final field.</li>
+          <li>The difference between the network and the solver is shown on screen, in millimetres.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Validated so far</h3>
+        <ul class="list check">
+          <li>24 paired scenarios across 120, 180 and 240 mm storms</li>
+          <li>1,000 closed-grid conservation trials, residual 5.7 × 10<sup>-14</sup></li>
+          <li>Land-cell MAE 5.48 to 6.63 mm against the solver</li>
+          <li>CPU and iGPU output agreement within 3.17 mm</li>
+          <li>44 automated tests passing</li>
+        </ul>
+      </div>
+      <div class="warn">
+        <h3>What it does not do</h3>
+        <p>The flood prediction model is a surrogate trained on synthetic simulation scenarios. It has not been validated against observed Bengaluru flooding. The district is Bengaluru-inspired, not a geographically verified digital twin. Landscaping and dressing are artistic and carry no scientific meaning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="section-head">
+      <h2>Screens</h2>
+      <p>Captured from the verified build at 1600 × 900.</p>
+    </div>
+    <div class="gallery">
+      <a href="assets/shots/01-main-menu.jpg"><img src="assets/shots/01-main-menu.jpg" alt="Main menu" loading="lazy"><span>Main menu</span></a>
+      <a href="assets/shots/03-minimap-and-protagonist.jpg"><img src="assets/shots/03-minimap-and-protagonist.jpg" alt="Field engineer with the heading-up minimap" loading="lazy"><span>Minimap</span></a>
+      <a href="assets/shots/04-monsoon.jpg"><img src="assets/shots/04-monsoon.jpg" alt="Monsoon street" loading="lazy"><span>Monsoon</span></a>
+      <a href="assets/shots/05-engineering-vision.jpg"><img src="assets/shots/05-engineering-vision.jpg" alt="Engineering Vision scan" loading="lazy"><span>Engineering Vision</span></a>
+      <a href="assets/shots/06-infrastructure-work.jpg"><img src="assets/shots/06-infrastructure-work.jpg" alt="Drainage clearing work" loading="lazy"><span>Site work</span></a>
+      <a href="assets/shots/07-restored-city.jpg"><img src="assets/shots/07-restored-city.jpg" alt="Restored neighbourhood" loading="lazy"><span>Restored</span></a>
+      <a href="assets/shots/08-nadi-laboratory.jpg"><img src="assets/shots/08-nadi-laboratory.jpg" alt="NADI intelligence centre" loading="lazy"><span>Laboratory</span></a>
+      <a href="assets/shots/11-district-map.jpg"><img src="assets/shots/11-district-map.jpg" alt="District map with the GPS route" loading="lazy"><span>District map</span></a>
+      <a href="assets/shots/12-two-futures.jpg"><img src="assets/shots/12-two-futures.jpg" alt="Two futures comparison" loading="lazy"><span>Two futures</span></a>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="section-head">
+      <h2>Download</h2>
+      <p>Windows 10 or 11, x64, Intel graphics. Extract the folder and run the launcher.</p>
+    </div>
+    <div class="download">
+      <div class="download-card">
+        <h3>INTEL Engineered BENGALURU</h3>
+        <p class="file">INTEL-Engineered-BENGALURU-Windows.zip · 274 MiB · 3,960 files</p>
+        <!-- Replace with the published GitHub release asset URL before going live. -->
+        <a class="btn btn-primary big" data-release-link href="https://github.com/OWNER/REPO/releases/latest">Download for Windows</a>
+        <p class="sha">SHA-256 <code>79ea0c72242cd2d5ac8c83a25152611c0004c61fd88afa9f177783b63c4f26a8</code></p>
+        <p class="note">The archive is unchanged from the verified release candidate. Verify it with <code>sha256sum -c</code> against the sidecar.</p>
+      </div>
+      <div class="download-steps">
+        <h3>Quick start</h3>
+        <ol class="list">
+          <li>Extract the whole archive and keep the folder together.</li>
+          <li>Double-click <code>INTEL Engineered BENGALURU.exe</code>, or run <code>Launch.cmd</code>.</li>
+          <li>Press <code>Space</code> to skip the opening, then <code>1</code> for a new story.</li>
+          <li>Press <code>Tab</code> in the field for the Intel laboratory.</li>
+        </ol>
+        <h3>Controls</h3>
+        <table class="keys">
+          <tr><td>W A S D</td><td>Walk</td></tr>
+          <tr><td>Mouse</td><td>Orbit camera</td></tr>
+          <tr><td>E / V</td><td>Talk or inspect / Engineering Vision</td></tr>
+          <tr><td>1 / 2</td><td>Fund or defer the works</td></tr>
+          <tr><td>M / Tab</td><td>District map / Intel laboratory</td></tr>
+          <tr><td>B</td><td>Compare futures</td></tr>
+          <tr><td>Esc / F5</td><td>Pause / save</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="foot-brand">INTEL Engineered BENGALURU</p>
+    <p>A hackathon build. The district, characters and story are original to this project.</p>
+  </div>
+  <div>
+    <p class="foot-head">Built with</p>
+    <p>Panda3D · Python 3.11 · OpenVINO 2026.5.0 · NumPy</p>
+  </div>
+  <div>
+    <p class="foot-head">Assets</p>
+    <p>Poly Haven and Mint models are CC0. Character rigs are MIT or CC0. The music is a public-domain Beethoven theme. Fonts are loaded from Windows and not redistributed.</p>
+  </div>
+  <div>
+    <p class="foot-head">Licence</p>
+    <p>Project licence pending owner approval. See the repository NOTICE file for third-party terms.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

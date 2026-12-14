@@ -1,0 +1,39 @@
+# Bundled runtime, releases and captures are distributed outside the repository.
+runtime/
+release/
+submission/
+archive/
+evidence/
+
+# Build and capture output
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.wav.tmp
+record-frames/
+package-smoke/
+scratch/
+staging/
+
+# Windows and editor noise
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.DS_Store
+
+# Local environment and settings
+.venv/
+venv/
+.env
+settings.json
+*.npz.tmp
+
+# Large downloaded sources kept by asset tools
+assets/people/npc_source/bravos_game_br_part_3.zip
+assets/people/npc_source/quaternius-source/Animated Human.blend
+
+# Root-level historical archives
+*.zip
+!release-placeholder.zip
