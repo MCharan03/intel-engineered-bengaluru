@@ -3,7 +3,7 @@
   "use strict";
 
   // Set the real release URL once the repository is published.
-  var RELEASE_URL = "https://github.com/OWNER/REPO/releases/latest";
+  var RELEASE_URL = "https://github.com/MCharan03/intel-engineered-bengaluru/releases/latest";
   var links = document.querySelectorAll("[data-release-link]");
   for (var i = 0; i < links.length; i++) {
     if (RELEASE_URL.indexOf("/OWNER/REPO/") === -1) {

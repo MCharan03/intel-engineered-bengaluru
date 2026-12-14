@@ -3,6 +3,18 @@
 Everything here needs the owner's approval. Nothing has been pushed, published or
 uploaded.
 
+## Status, 14 December 2026
+
+Done with owner approval:
+
+- Licence MIT, confirmed by the owner.
+- Repository `https://github.com/MCharan03/intel-engineered-bengaluru`
+  created, public, and pushed. Branch `main`, commit `212c0e8`.
+- The Download button already points at
+  `https://github.com/MCharan03/intel-engineered-bengaluru/releases/latest`.
+
+Not done: the release upload and the site publication. The owner kept both.
+
 ## 0. What is ready
 
 | Item | Path | State |
@@ -19,22 +31,17 @@ uploaded.
 The repository excludes `runtime/`, `release/`, `submission/`, `evidence/`,
 `archive/` and large source archives. They are distributed as release assets.
 
-## 1. Create the repository
+## 1. The repository (done)
 
-Pick a name, for example `intel-engineered-bengaluru`. Use the GitHub account
-`MCharan03`, and choose an owner, not an organisation, unless the owner says
-otherwise.
+The repository exists and is public, with one commit on `main`.
+
+Clone it with:
 
 ```bash
-cd "/d/intel engineeried bengaluru"
-git init -b main
-git add -A
-git status --short          # check the file list before committing
-git commit -m "INTEL Engineered BENGALURU: validated Windows release candidate"
-git remote add origin https://github.com/MCharan03/intel-engineered-bengaluru.git
+git clone https://github.com/MCharan03/intel-engineered-bengaluru.git
 ```
 
-Before the first commit, confirm:
+The first commit was checked:
 
 - `git status --short` lists no file under `runtime/`, `release/`,
   `submission/` or `evidence/`.
@@ -42,13 +49,12 @@ Before the first commit, confirm:
   `website/assets/video/gameplay.mp4` at 32 MB.
 - `LICENSE` matches the owner's decision.
 
-## 2. Push
+## 2. Later changes
 
 ```bash
-git push -u origin main
+cd "/d/intel engineeried bengaluru"
+git add -A && git commit -m "Describe the change" && git push
 ```
-
-This is the first public action. Get approval first.
 
 ## 3. Upload the Windows release
 
@@ -71,16 +77,12 @@ observed Bengaluru flooding. The district is fictional.
 
 5. Publish the release.
 
-## 4. Point the website at the release
+## 4. The website is already pointed at the release
 
-Edit the two places in `website/` that hold the placeholder
-`https://github.com/OWNER/REPO`:
-
-- `website/index.html`, the `data-release-link` anchor.
-- `website/app.js`, the `RELEASE_URL` constant.
-
-Use `https://github.com/<owner>/<repo>/releases/latest` so the button always
-follows the newest release.
+`website/index.html` and `website/app.js` use
+`https://github.com/MCharan03/intel-engineered-bengaluru/releases/latest`, so the
+Download button follows the newest release. No edit is needed. Until the first
+release exists that URL returns 404.
 
 ## 5. Publish the website
 
