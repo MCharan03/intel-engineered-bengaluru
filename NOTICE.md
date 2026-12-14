@@ -4,6 +4,13 @@ INTEL Engineered BENGALURU contains project code and third-party assets. The
 terms below apply to the listed parts. Where a licence requires a notice, that
 notice is reproduced or shipped beside the files.
 
+## Scope of the project licence
+
+The MIT licence in `LICENSE` covers the source code written for this project and
+the flood forecast model weights, which this project produced from synthetic
+simulation scenarios. It does not cover third-party components. Their terms are
+listed below and take precedence for the files they cover.
+
 ## Project material
 
 | Item | Author | Terms |
