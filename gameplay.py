@@ -62,6 +62,65 @@ def collision_aware_camera_offset(walkable,origin,offset,lateral,obstacles=()):
     return selected,fraction,side
 
 
+def locomotion_state(pace):
+    """Pick the animation clip that matches the current ground speed."""
+    if pace>4.3:return "run"
+    if pace>.35:return "walk"
+    return "idle"
+
+
+def _smoothstep(edge0,edge1,x):
+    t=max(0.0,min(1.0,(x-edge0)/(edge1-edge0)))
+    return t*t*(3-2*t)
+
+
+def blend_weights(pace):
+    """Idle/walk/run crossfade targets for a ground speed; weights sum to 1."""
+    pace=max(0.0,float(pace))
+    move=_smoothstep(.35,1.2,pace)
+    run=_smoothstep(3.15,4.9,pace)
+    return {"idle":1.0-move,"walk":move*(1.0-run),"run":run}
+
+
+def turn_toward_degrees(current,target,dt,max_rate=620.0,rate=14.0):
+    """Shortest-arc turn with exponential easing, bounded by max_rate deg/s."""
+    dt=max(0.0,float(dt))
+    delta=(float(target)-float(current)+180.0)%360.0-180.0
+    step=delta*(1-exp(-rate*dt))
+    limit=max_rate*dt
+    step=max(-limit,min(limit,step))
+    return (float(current)+step)%360.0
+
+
+def approach_velocity(vx,vy,tx,ty,max_delta):
+    """Move a 2D velocity toward its target by at most max_delta (m/s)."""
+    dx,dy=float(tx)-float(vx),float(ty)-float(vy)
+    dist=hypot(dx,dy)
+    if dist<=max_delta or dist<1e-9:return float(tx),float(ty)
+    f=max_delta/dist
+    return float(vx)+dx*f,float(vy)+dy*f
+
+
+def approach_scalar(current,target,max_delta):
+    """Move a scalar toward its target by at most max_delta."""
+    return float(current)+max(-max_delta,min(max_delta,float(target)-float(current)))
+
+
+def water_speed_factor(depth):
+    """Movement multiplier for authoritative simulated water depth in metres."""
+    depth=max(0.0,float(depth))
+    if depth<=.02:return 1.0
+    return max(.35,1.0-depth*1.05)
+
+
+def capped_speed(base_speed,depth):
+    """Base speed reduced by flood depth; running is disallowed in deep water."""
+    factor=water_speed_factor(depth)
+    cap=float(base_speed)*factor
+    if depth>.25:cap=min(cap,3.15*factor)
+    return cap
+
+
 def wheel_spin_degrees(distance,radius,direction=1):
     """Wheel rotation in degrees for traveled distance; asset wheel axis faces X."""
     # For the +X axle, positive travel in +Y rolls with negative right-hand spin.
@@ -426,11 +485,34 @@ class Gameplay(DirectObject):
         walk=choose("walk") or idle
         self.player_clips={"idle":idle,"walk":walk,"run":choose("run") or walk}
         self.player_animation="idle"
-        self.player_actor.loop(idle)
+        self._blend_weights=blend_weights(0.0);self._clip_rates={}
+        self.blend_clips=[]
+        try:
+            self.player_actor.setBlend(animBlend=True,frameBlend=True)
+        except Exception:
+            self.blend_clips=None
+        if self.blend_clips is not None:
+            try:
+                for clip in dict.fromkeys(self.player_clips.values()):
+                    self.player_actor.loop(clip,restart=1)
+                    self.player_actor.setControlEffect(clip,0.0)
+                    self.blend_clips.append(clip)
+                self.player_actor.setControlEffect(self.player_clips["idle"],1.0)
+            except Exception:
+                self.blend_clips=None
+                for clip in dict.fromkeys(self.player_clips.values()):
+                    try:self.player_actor.stop(clip)
+                    except Exception:pass
+                self.player_actor.loop(idle)
+        if self.blend_clips is None and getattr(self,"_fallback_animation",None) is None:
+            pass
         self.keys={};self.heading=0;self.pitch=9;self.velocity=Vec3(0);self.air=0;self.vz=0
         # B7 framing: a slightly longer lens keeps the engineer's head and feet
         # inside the 16:9 frame during ordinary walking.
         self.camera_distance=4.9;self.camera_sensitivity=.155;self.shoulder=.43;self._player_rate=1.0
+        self.water_depth_provider=None;self.dialogue_focus=None
+        self._cam_heading=0.0;self._cam_pitch=9.0;self._cam_distance=self.camera_distance
+        self._cam_aim=None;self._player_heading=0.0
         self.phase=0;self.clock=0;self.active=None;self.next_step=0;self.has_camera=False
         for key in ('w','s','a','d','shift','control','space','arrow_left','arrow_right'):
             self.keys[key]=False
@@ -466,7 +548,8 @@ class Gameplay(DirectObject):
             # renders these baked GLB materials almost black without glTF PBR.
             car=vehicle(self.root,kind=='bus',tint,base.loader if kind=='sedan' else None,kind)
             car.setH(traffic_heading_degrees(dy))
-            self.traffic.append([car,dy,y,4.2 if kind=='bus' else 5.8])
+            cruise=4.2 if kind=='bus' else 5.8
+            self.traffic.append([car,dy,y,cruise,cruise])
         scooter=vehicle(self.root,loader=None,kind='scooter')
         scooter.setPos(-7.1,6.0,world.ground_z(-7.1,6.0));scooter.setH(90)
         self.parked_vehicles=[scooter]
@@ -543,6 +626,8 @@ class Gameplay(DirectObject):
         self.player.root.setPos(x,y,self.world.ground_z(x,y))
         self.player.root.setH(heading);self.heading=heading;self.velocity=Vec3(0)
         self.air=0;self.vz=0;self.has_camera=False
+        self._cam_heading=heading;self._cam_pitch=self.pitch;self._player_heading=heading%360.0
+        self._cam_aim=None;self._blend_weights=blend_weights(0.0)
 
     def key(self,key,value):
         if key=='space' and value and self.active and self.air<=0:self.vz=3.8
@@ -570,9 +655,19 @@ class Gameplay(DirectObject):
         ang=radians(self.heading);forward=Vec3(-sin(ang),cos(ang),0);right=Vec3(cos(ang),sin(ang),0)
         direction=forward*(self.keys['w']-self.keys['s'])+right*(self.keys['d']-self.keys['a'])
         if direction.lengthSquared()>0:direction.normalize()
-        speed=5.9 if self.keys['shift'] else (1.5 if self.keys['control'] else 3.15)
-        self.velocity+=(direction*speed-self.velocity)*(1-exp(-12*dt))
         p=self.position
+        depth=0.0
+        if self.water_depth_provider:
+            try:depth=max(0.0,float(self.water_depth_provider(p.x,p.y)))
+            except Exception:depth=0.0
+        base_speed=5.9 if self.keys['shift'] else (1.5 if self.keys['control'] else 3.15)
+        speed=capped_speed(base_speed,depth)
+        desired=direction*speed
+        has_input=direction.lengthSquared()>0
+        accel=(13.0 if has_input else 18.0)*(.65 if depth>.02 else 1.0)
+        nvx,nvy=approach_velocity(self.velocity.x,self.velocity.y,desired.x,desired.y,accel*dt)
+        self.velocity=Vec3(nvx,nvy,self.velocity.z)
+        if not has_input and self.velocity.length()<.08:self.velocity=Vec3(0,0,self.velocity.z)
         for axis in (0,1):
             proposed=Vec3(p);proposed[axis]+=self.velocity[axis]*dt
             radius=.23
@@ -589,25 +684,53 @@ class Gameplay(DirectObject):
         pace=self.velocity.length()
         if pace>.05:
             target=degrees(atan2(-self.velocity.x,self.velocity.y))
-            h=self.player.root.getH();self.player.root.setH(h+((target-h+180)%360-180)*(1-exp(-13*dt)))
+            self._player_heading=turn_toward_degrees(self._player_heading,target,dt)
+            self.player.root.setH(self._player_heading)
         self.phase+=dt*pace*3.1
-        animation="run" if pace>4.3 else "walk" if pace>.35 else "idle"
-        if animation!=self.player_animation:
-            self.player_animation=animation
-            self.player_actor.loop(self.player_clips[animation])
-        cycle_speed=5.9 if animation=="run" and self.player_clips["run"]!=self.player_clips["walk"] else 3.15
-        rate=max(.72,min(1.88,pace/cycle_speed)) if animation!="idle" else 1.0
-        if abs(rate-self._player_rate)>.04:
-            self._player_rate=rate;self.player_actor.setPlayRate(rate,self.player_clips[animation])
+        targets=blend_weights(pace)
+        k_w=1-exp(-8*dt)
+        self._blend_weights={name:self._blend_weights[name]+(targets[name]-self._blend_weights[name])*k_w for name in targets}
+        animation=locomotion_state(pace)
+        clips=self.player_clips
+        self.player_animation=animation
+        if getattr(self,"blend_clips",None):
+            distinct_run=clips["run"]!=clips["walk"]
+            rate_by_name={"idle":1.0,
+                          "walk":max(.72,min(1.88,pace/3.15)) if pace>.05 else 1.0,
+                          "run":(max(.8,min(1.25,pace/5.9)) if distinct_run else max(.72,min(1.88,pace/3.15))) if pace>.05 else 1.0}
+            by_clip={}
+            for name,weight in self._blend_weights.items():
+                clip=clips[name];by_clip[clip]=by_clip.get(clip,0.0)+weight
+            for clip,weight in by_clip.items():
+                self.player_actor.setControlEffect(clip,weight)
+                names=[n for n,c in clips.items() if c==clip]
+                rate=rate_by_name[max(names,key=lambda n:self._blend_weights[n])]
+                if abs(rate-self._clip_rates.get(clip,1.0))>.03:
+                    self._clip_rates[clip]=rate;self.player_actor.setPlayRate(rate,clip)
+        elif animation!=getattr(self,"_fallback_animation",None):
+            self._fallback_animation=animation
+            self.player_actor.loop(clips[animation])
+            rate=max(.72,min(1.88,pace/(5.9 if animation=="run" and clips["run"]!=clips["walk"] else 3.15))) if animation!="idle" else 1.0
+            self.player_actor.setPlayRate(rate,clips[animation])
         if pace>.5 and self.air<=0 and self.phase>=self.next_step:
             if 'steps' in self.sounds:self.sounds['steps'].play()
             self.next_step=self.phase+pi
-        aim=p+Vec3(0,0,1.26);elev=radians(self.pitch)
+        self._cam_heading=turn_toward_degrees(self._cam_heading,self.heading,dt,max_rate=720.0,rate=9.0)
+        self._cam_pitch+=(self.pitch-self._cam_pitch)*(1-exp(-10*dt))
+        cam_ang=radians(self._cam_heading)
+        cam_forward=Vec3(-sin(cam_ang),cos(cam_ang),0);cam_right=Vec3(cos(cam_ang),sin(cam_ang),0)
+        aim=p+Vec3(0,0,1.26)
         focus_distance=min(((contact.root.getPos()-p).length() for contact in self.contacts),default=99)
         target_distance=max(2.4,self.camera_distance-(.7 if focus_distance<5 else 0))
-        offset=-forward*(target_distance*cos(elev))+right*self.shoulder+Vec3(0,0,target_distance*sin(elev))
+        if self.dialogue_focus is not None:
+            fx,fy,fz=self.dialogue_focus
+            aim=Vec3(aim.x+((p.x+fx)/2-aim.x)*.55,aim.y+((p.y+fy)/2-aim.y)*.55,1.3)
+            target_distance=min(target_distance,3.4)
+        self._cam_distance+=(target_distance-self._cam_distance)*(1-exp(-4*dt))
+        elev=radians(self._cam_pitch)
+        offset=-cam_forward*(self._cam_distance*cos(elev))+cam_right*self.shoulder+Vec3(0,0,self._cam_distance*sin(elev))
         dynamic_blocks=[]
-        for car,dy,y,speed in self.traffic:
+        for car,dy,y,speed,*_current in self.traffic:
             position=car.getPos(self.root)
             ground=self.world.ground_z(position.x,position.y)
             radius=3.9 if speed<5 else 1.55
@@ -618,14 +741,16 @@ class Gameplay(DirectObject):
             ground=self.world.ground_z(position.x,position.y)
             dynamic_blocks.append((position.x,position.y,1.4,ground+.15,ground+1.8))
         offset,distance,side=collision_aware_camera_offset(
-            self.world.walkable,aim,offset,right,[*self.world.camera_blocks,*dynamic_blocks])
+            self.world.walkable,aim,offset,cam_right,[*self.world.camera_blocks,*dynamic_blocks])
         if distance<.48:distance=.48
         target_pos=aim+offset*distance
         target_pos.z=max(target_pos.z,self.world.ground_z(target_pos.x,target_pos.y)+.22)
+        if self._cam_aim is None:self._cam_aim=Vec3(aim)
+        else:self._cam_aim=self._cam_aim+(aim-self._cam_aim)*(1-exp(-12*dt))
         cam=self.base.camera
-        if self.has_camera:cam.setPos(cam.getPos()+(target_pos-cam.getPos())*(1-exp(-18*dt)))
+        if self.has_camera:cam.setPos(cam.getPos()+(target_pos-cam.getPos())*(1-exp(-14*dt)))
         else:cam.setPos(target_pos);self.has_camera=True
-        cam.lookAt(aim+forward*1.05+right*.26)
+        cam.lookAt(self._cam_aim+cam_forward*1.05+cam_right*.26)
 
     def update(self,dt,active=True,storm=0.0):
         dt=min(max(dt,0),.1);self.clock+=dt
@@ -650,9 +775,9 @@ class Gameplay(DirectObject):
             person.update(dt,self.position,rain)
         self.vehicle_horn_cooldown=max(0,self.vehicle_horn_cooldown-dt)
         for entry in self.traffic:
-            car,dy,y,speed=entry
+            car,dy,y,speed,current_speed=entry
             x=self.traffic_lanes['positive_y' if dy>0 else 'negative_y']
-            others=[other_y for other,other_dy,other_y,_ in self.traffic
+            others=[other_y for other,other_dy,other_y,*_rest in self.traffic
                     if other is not car and other_dy==dy and abs(other.getX(self.root)-x)<.3]
             gap=min((traffic_gap_ahead(y,other_y,dy,self.traffic_length) for other_y in others),
                     default=self.traffic_length)
@@ -664,8 +789,11 @@ class Gameplay(DirectObject):
                        if traffic_should_brake(y,dy,others,signal_stop,
                            headway=self.traffic_headway,road_length=self.traffic_length) and not signal_stop
                        else (0.0 if signal_stop else 1.0))
-            actual_speed=0.0 if stopped else speed*following*(1-.55*rain)
-            travelled=actual_speed*dt
+            target_speed=0.0 if stopped else speed*following*(1-.55*rain)
+            accel_limit=(4.5 if target_speed<current_speed else 2.2)*dt
+            current_speed=approach_scalar(current_speed,target_speed,accel_limit)
+            entry[4]=current_speed
+            travelled=current_speed*dt
             y+=dy*travelled
             if y>self.traffic_y_max:y=self.traffic_y_min
             if y<self.traffic_y_min:y=self.traffic_y_max

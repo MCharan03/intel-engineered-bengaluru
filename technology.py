@@ -25,8 +25,8 @@ import science
 from story import COST, KEYS, WORKS
 from terrain_field import DX, DY, X0, Y0, cell_at
 
-INK = (.012, .041, .050, .93)
-CARD = (.020, .056, .066, .94)
+INK = (.012, .041, .050, 1.0)
+CARD = (.020, .056, .066, 1.0)
 MINT = (.52, .93, .78, 1)
 GOLD = (1, .79, .48, 1)
 WHITE = (.97, .96, .90, 1)
@@ -332,6 +332,10 @@ class TechnologyCentre:
         node.setColor(color)
         node.setTransparency(TransparencyAttrib.MAlpha)
         node.setBin("fixed", 1)
+        # An opaque plate: the shared depth buffer must not let the street
+        # show through the laboratory text.
+        node.setDepthTest(False)
+        node.setDepthWrite(False)
 
     def _text(self, key, value, x, z, size=.038, color=WHITE, bold=False):
         self.ui.label(key, value, x, z, size, color, bold)

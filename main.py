@@ -78,6 +78,7 @@ class Game(ShowBase):
         self.mixer.set_volumes(master=self.volume,music=self.volume*.6,environment=self.volume,
                                sfx=self.volume,dialogue=self.volume)
         self.actors=Gameplay(self,self.world)
+        self.actors.water_depth_provider=self._water_depth_at
         self.actors.sensitivity(.155)
         self.actors.set_volume(environment=self.volume,music=self.volume*.6,dialogue=self.volume)
         self.camLens.setNearFar(.12,340);self.camLens.setFov(69)
@@ -131,6 +132,25 @@ class Game(ShowBase):
         # The scene, actors and UI are long-lived. Freeze them after setup so
         # cyclic GC does not rescan the large static graph during each frame.
         gc.freeze()
+    def _water_depth_at(self,x,y):
+        """Interpolated authoritative depth from the current solver field."""
+        result=getattr(self,"result",None)
+        if not result:return 0.0
+        key="baseline" if getattr(self,"original",False) else "improved"
+        field=result.get(key,{}).get("depth")
+        if not field:return 0.0
+        try:
+            from terrain_field import X0,Y0,DX,DY
+            fx=(float(x)-X0)/DX-.5;fy=(float(y)-Y0)/DY-.5
+            fx=max(0.0,min(len(field[0])-1,fx));fy=max(0.0,min(len(field)-1,fy))
+            x0=int(fx);y0=int(fy);x1=min(len(field[0])-1,x0+1);y1=min(len(field)-1,y0+1)
+            tx=fx-x0;ty=fy-y0
+            top=field[y0][x0]*(1-tx)+field[y0][x1]*tx
+            bottom=field[y1][x0]*(1-tx)+field[y1][x1]*tx
+            return max(0.0,float(top*(1-ty)+bottom*ty))
+        except Exception:
+            return 0.0
+
     def voice(self,name):
         if self.last_voice:self.mixer.stop("voice:"+self.last_voice)
         self.last_voice=name if name in self.radio else None
@@ -221,9 +241,18 @@ class Game(ShowBase):
         u.panel(.93,.95,.85,.135)
         u.label("status","",1.00,.865,.037,GOLD,True)
         u.label("prompt","",.20,-.87,.036,GOLD,True,wrap=40)
+        self.vision_card=u.panel(-1.74,.60,1.28,.88,(.018,.058,.069,1))
+        self.vision_card.hide()
+        u.label("vision_title","",-1.68,.50,.046,MINT,True).hide()
+        u.label("vision_body","",-1.68,.38,.038,wrap=34).hide()
         if msg:
-            speaker,line=(msg.split(" / ",1)+[""])[:2] if " / " in msg else ("NADI",msg)
-            cinema.temporary_subtitle(self,speaker,line,4.5)
+            if " / " in msg:
+                speaker,line=msg.split(" / ",1)
+            else:
+                speaker,line="NADI",msg
+            cinema.temporary_subtitle(self,speaker.strip(),line.strip())
+        else:
+            cinema.clear_subtitle(self)
         self.hud()
     def hud(self):
         c=self.state.chapter;s=self.state.stage
@@ -243,6 +272,7 @@ class Game(ShowBase):
             row,col=cell_at(*SITES[c]);d=self.result['improved']['depth'][row][col]
             prompt+=f"     /     SIM   {d*100:.1f} cm"
         self.ui.change("prompt",prompt)
+        self.show_vision_info()
         self._map_clock+=globalClock.getDt()
         if self._map_clock>=.12:
             self._map_clock=0.0
@@ -250,6 +280,50 @@ class Game(ShowBase):
             if c<3:route=self.navigation.update((self.actors.position.x,self.actors.position.y),SITES[c])
             self.minimap.update((self.actors.position.x,self.actors.position.y),heading=self.actors.heading,
                                 route=route,markers=self._map_markers)
+    def show_vision_info(self):
+        """Engineering Vision readout: works, cost, solver pair and limits."""
+        card=getattr(self,"vision_card",None)
+        if card is None:return
+        c=self.state.chapter
+        on=self.mode=="play" and self.vision and c<3 and bool(self.result)
+        title=self.ui.labels.get("vision_title");body=self.ui.labels.get("vision_body")
+        if title is None or body is None:return
+        if not on:
+            card.hide();title.hide();body.hide();return
+        from science import cell_at
+        row,col=cell_at(*SITES[c])
+        before=self.result["improved"]["depth"][row][col]
+        after=before
+        if self.candidate:after=self.candidate["improved"]["depth"][row][col]
+        model=self.result["forecast"]["depth"][row][col]
+        names=("Market drain / grate","Pedestrian crossing","Lake edge / retention area")
+        card.show();title.show();title.setText(names[c])
+        body.show();body.setText(
+            f"{WORKS[c]}\n{COST[c]} credits  /  {self.state.budget} available\n\n"
+            f"Solver at site   {100*before:.1f} -> {100*after:.1f} cm\n"
+            f"OpenVINO estimate   {100*model:.1f} cm\n{self.rain_mm} mm storm\n\n"
+            "1 Fund    2 Defer\n\nSynthetic estimate. Not a field reading.")
+
+    def visibility(self):
+        """Single visibility policy for every screen state.
+
+        Exploration keeps the map. Engineering Vision, analysis, pauses,
+        cameras and the technology centre hide it. The interaction prompt gives
+        way to a live subtitle so the two never fight for the same space.
+        """
+        from interface import hud_policy
+        box=getattr(self,"subtitle_box",None)
+        allowed=hud_policy(self.mode,self.vision,bool(box and box.visible))
+        actors=getattr(self,"actors",None)
+        if actors is not None:
+            if self.mode!="play" or not (box and box.visible):
+                actors.dialogue_focus=None
+        self.minimap.setVisible(allowed["minimap"])
+        prompt=self.ui.labels.get("prompt")
+        if prompt is not None:
+            prompt.show() if allowed["prompt"] else prompt.hide()
+        if not allowed["subtitle"] and box:box.clear()
+
     def near(self):
         return self.state.chapter<3 and math.dist(tuple(tuple(self.actors.position)[:2]),SITES[self.state.chapter])<5
     def scan(self):
@@ -257,6 +331,11 @@ class Game(ShowBase):
         self.mixer.play("scanner",position=self.actors.position)
         self.future_view=False;self.original=False;self.apply_world()
         self.scan_age=0;self.vision=not self.vision
+        if self.vision:
+            cinema.clear_subtitle(self)
+            if self.state.chapter<3:
+                x,y=SITES[self.state.chapter];p=self.actors.position
+                self.actors.heading=math.degrees(math.atan2(p.x-x,y-p.y));self.actors.pitch=16
         if self.vision and self.near() and self.state.stage==1:
             c=self.state.chapter
             self.actors.contacts[c].interact("work",3.5)
@@ -273,6 +352,8 @@ class Game(ShowBase):
             line=LINES[c]
             if c==1 and "drain" in self.state.actions:line="The inlet is flowing again. The crossing still floods at storm peak; help me mark a safer route."
             if c==2 and "road" in self.state.actions:line="The raised crossing is open. Along this bank, we can retain runoff without claiming the lake is flood-proof."
+            contact=self.actors.contacts[c].root.getPos(self.render)
+            self.actors.dialogue_focus=(contact.x,contact.y,contact.z)
             self.play(PEOPLE[c]+"  /  "+line);self.save()
         elif self.state.stage==2 and self.vision:
             if not self.result:
@@ -299,7 +380,7 @@ class Game(ShowBase):
               f"NADI model estimate after works   {100*f['depth'][r][k]:.1f} cm\n"
               f"Storm total   {self.rain_mm} mm\n\nSynthetic district. The model estimates simulator output. Local benefit varies by site.")
         self.mode="choice";u=self.ui;u.reset()
-        u.panel(-1.73,.86,1.61,1.71,(.018,.058,.069,.91))
+        u.panel(-1.73,.86,1.61,1.71,(.018,.058,.069,1.0))
         u.panel(-1.73,.86,.014,1.71,MINT)
         u.label("k","NADI     /     ENGINEERING VISION",-1.62,.72,.044,MINT,True)
         u.label("t",WORKS[c],-1.62,.54,.067,bold=True)
@@ -344,7 +425,10 @@ class Game(ShowBase):
         self.draw_full_map()
     def draw_full_map(self):
         if self.full_map_image:self.full_map_image.destroy();self.full_map_image=None
+        from minimap import player_arrow_geom
         self.ui.reset()
+        backdrop=self.ui.panel(-1.34,1,2.68,2,(.008,.022,.026,1))
+        backdrop.setBin("fixed",-1)
         texture=getattr(self.district_map,"rect_texture",self.district_map.texture)
         self.full_map_image=OnscreenImage(image=texture,parent=self.ui.root,pos=(0,0,0),scale=(.79,1,.79))
         self.full_map_image.setTransparency(TransparencyAttrib.MAlpha)
@@ -353,7 +437,7 @@ class Game(ShowBase):
         self.ui.panel(-.91,.94,1.82,.16,(.012,.045,.052,.90))
         self.ui.label("map_title","FIELD SURVEY    /    LAKE ROAD DISTRICT",-.86,.87,.045,MINT,True)
         self.ui.label("map_help","M / ESC  Return    ·    Arrows  Pan    ·    Wheel  Zoom",.06,.87,.034)
-        self.ui.label("map_legend","1  Market inlet\n2  Bus crossing\n3  Lake steps\n^  You",.82,.49,.042,GOLD,True)
+        self.ui.label("map_legend","1  Market inlet\n2  Bus crossing\n3  Lake steps\nMint arrow  You",.82,.49,.042,GOLD,True)
         if self.map_controller:
             self.full_map_markers=[]
             c=self.state.chapter
@@ -377,7 +461,9 @@ class Game(ShowBase):
                 x,z=-.79+u*1.58,-.79+v*1.58
                 self.ui.label("map_site_"+str(i),str(i+1),x,z,.045,GOLD,True)
             p=self.actors.position;u,v=self.map_controller.project((p.x,p.y))
-            self.ui.label("map_player","^",-.79+u*1.58,-.79+v*1.58,.052,MINT,True)
+            arrow=self.ui.root.attachNewNode(player_arrow_geom("map player arrow",(.46,1.0,.74,1),.062))
+            arrow.setPos(-.79+u*1.58,0,-.79+v*1.58);arrow.setR(-float(self.actors.heading))
+            arrow.setBin("fixed",3);arrow.setDepthTest(False);arrow.setDepthWrite(False)
     def map_pan(self,dx,dy):
         if self.mode=="map" and self.map_controller:
             self.map_controller.pan(dx,dy);self.draw_full_map()
@@ -442,6 +528,7 @@ class Game(ShowBase):
         if self.mode=="intro":target=.55*min(1,max(0,(self.scene_time-11)/12))
         self.storm+=(target-self.storm)*(1-math.exp(-dt*1.1))
         self.actors.update(dt,active=self.mode=="play",storm=self.storm)
+        self.visibility()
         self.world.update(dt,self.storm,self.state.chapter>=3 and bool(self.state.actions) and not self.original)
         self.fx["runoff"].setVolume(self.volume*self.storm*.45)
         if self.mode=="repair" and self.state.chapter==1 and 2.6<=self.scene_time<2.6+dt:
@@ -460,8 +547,7 @@ class Game(ShowBase):
             self.scan_text.setText(f"NADI   /   {names[c]}\n{self.rain_mm} mm storm   /   Solver {100*sim:.1f} cm\nOpenVINO estimate {100*pred:.1f} cm\nScenario output; not a field reading")
             self.scan_age+=dt
             z=self.world.ground_z(x,y)
-            self.probe.setPos(x+.58,y,z+1.55);self.scan_root.show()
-            self.probe.setScale(.17*min(1,self.scan_age*4))
+            # The on-screen readout owns the numbers; the ring marks the asset.
             self.ring.setPos(x,y,max(z,terrain_z(x,y)+sim)+.04)
             self.ring.setScale(min(1,self.scan_age*3));self.ring.show()
         if self.mode=="intro":cinema.opening_camera(self)

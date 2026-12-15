@@ -2,10 +2,28 @@
 from panda3d.core import CardMaker, Filename, TextNode, TransparencyAttrib
 from direct.gui.OnscreenText import OnscreenText
 
-INK=(.04,.09,.105,.96)
+INK=(.028,.062,.072,1.0)
 WHITE=(.97,.96,.9,1)
 MINT=(.52,.93,.78,1)
 GOLD=(1,.79,.48,1)
+
+EXPLORING="play"
+MODAL_MODES=("choice","map","tech","pause","settings","repair","ending","menu","intro")
+
+
+def hud_policy(mode,vision,subtitle_visible):
+    """Return which screen furniture a given state is allowed to show.
+
+    Exploration keeps objective, budget, prompt and minimap. Engineering
+    Vision and every modal screen hide the minimap and the interaction prompt.
+    A live subtitle also hides the prompt so the two never overlap.
+    """
+    exploring=mode==EXPLORING
+    return {
+        "minimap":exploring and not vision,
+        "prompt":exploring and not vision and not subtitle_visible,
+        "subtitle":exploring,
+    }
 
 class Interface:
     def __init__(self, app):
@@ -22,12 +40,18 @@ class Interface:
         card=self.root.attachNewNode(cm.generate());card.setPos(x,0,z)
         card.setColor(color);card.setTransparency(TransparencyAttrib.MAlpha)
         card.setBin("fixed",1)
+        # Without this the shared depth buffer lets characters and buildings
+        # punch through the plate, so panels read as washed out or empty.
+        card.setDepthTest(False);card.setDepthWrite(False)
+        return card
     def label(self,key,value,x,z,size=.042,color=WHITE,bold=False,wrap=None):
         label=OnscreenText(parent=self.root,text=value,pos=(x,z),scale=size,
             align=TextNode.ALeft,fg=color,font=self.bold if bold else self.font,
             mayChange=True,wordwrap=wrap)
         label.setBin("fixed",2)
+        label.setDepthTest(False);label.setDepthWrite(False)
         self.labels[key]=label
+        return label
     def change(self,key,value):
         if key in self.labels and self.labels[key].getText()!=value:self.labels[key].setText(value)
 

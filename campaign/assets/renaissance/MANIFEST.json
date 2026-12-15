@@ -1,0 +1,478 @@
+[
+  {
+    "file": "asphalt.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "28b3015e205f1e8f57785b08b4441cf4235bc38e670305244a3d5886c5a27d63",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "asphalt_arm.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "19cdfc589d2ea503052c8af79c1c9b448c060c1b954abb834bcb445aaec756a5",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "asphalt_normal.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "325b1a4c2245b190e32bec78674db2fdc70c58a665cd18fbb3186d6dc8e822ad",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "brick.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "4f247a968fa07ce4d686ddcf93c5cdeceb180b3f850024a385109aef9c6ee718",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "brick_arm.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "a31a8ab6c9b8c46ee9728e174952f1cde2d0d12ef220cf0c846b3d882f08142a",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "brick_normal.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "31b23027d2ded85e3cc25e793d7465a6eae2a0157ea27adcfe9fda526ef152a1",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "carpentry_shop_010.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "6a9f76484e023f92ca75f88ac713302447455a8bf85fb10548dc359d28a65156",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "carpentry_shop_011.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "6dd43fbc30024da3eb5628e244057c974cbca0e32056ac19bb4962678b4cd1eb",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "cement_bag.bam",
+    "source": "https://polyhaven.com/models/cement_bag",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "9a489229b8bab7993ebfb1c13ddb1465919ab66008f30393bb1470ec03e94349",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "cement_bag_0.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "64dc06122bea175b640f730a35bfbf0836fea02d9dc479c826fefc62bae062c7",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "concrete_road_barrier.bam",
+    "source": "https://polyhaven.com/models/concrete_road_barrier",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "d7704a5aba9887a2c2960ac637833070fe39c807c0adbf4b8ac2f54a94865bd1",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "concrete_road_barrier_0.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "474cc334e5502cba6e30a59618bc980525b86a4f5d434a10ca27fc5381e605a7",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "crown_standard_standard_01.bam",
+    "source": "https://polyhaven.com/models/crown_standard_standard_01",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "81bc3c1ac32cb47b7887e2b302e598b5f6d66461f52f700517b5d50d8d02d0a2",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "decor_shop0.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "e1bec5afc5ed844db673fcbb82a8953132c932ff496a1a3bba6b3cf09fa562ea",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "decor_shop1.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "c892b8c17a351a405175ba4ca50beb16d247df52949c0172cf30c011af350a14",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "door_centered_small_01.bam",
+    "source": "https://polyhaven.com/models/door_centered_small_01",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "3fc713b2557d28615db0eb05967d0b1c599b12f054f1f5d3d6d3311fbc69d05e",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "glass.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "7a2eb9e02ca652a279e288ff86eedebb38e13e3b9f7a433dfe157cf767fd9eb3",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "jacaranda_0_0.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "637d4559628133048995d3ff494f72d65a08c90de304ea7ae27812cd126dab5a",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "jacaranda_0_1.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "d49cbc41e0af038116c01dd694c1d30c0ec777be31f1f3921b972ffabbff6154",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "jacaranda_0_2.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "cfe276656badb8dc9a4ece44f33d77d931f13cd429106c9460eaa1df91167fd9",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "jacaranda_1_0.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "ecf62cb9b21db4357efd3c6f8f4c5ac9aab2f0005bc7a28a617c17bd70b09647",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "jacaranda_1_1.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "914f2a286363dfd2e30b7404882d73fa43812a79a7f6a010b1a2b3b19b2ba316",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "jacaranda_1_2.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "dc096142fd38a02e76899f9d2b2a9759dfc1da2da6945d7ed35784f0ae374c8d",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "leaves0.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "42afa78d54e818807bb307d223ce6b082add71b36318553f66cadb92ec19b1e1",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "leaves1.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "f3afa7d7a75ba967c3ee7b16efcf1129ccc73091d32ebde45eaa9257d4ee207b",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "leaves2.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "4523e443f779e4a6129a00ba05d667a5a874a2997c7cbccf6b1f8f861e200540",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "modular_urban_apartments_facade_0.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "4cde4ec3e625ea2c4be452cf3643cc40d03139cbf074b09a8eef8f3d366d6176",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "modular_urban_apartments_facade_1.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "1e2cfb50766861ad854a6f228e0637770def8d28f5ab8465b104a4e6589fadaa",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "modular_urban_apartments_facade_3.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "00b8b556bc28c8ad04fa8b1108abf2d3ca7fdaffe2c0d20e743051d988107c04",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "painted_wooden_bench.bam",
+    "source": "https://polyhaven.com/models/painted_wooden_bench",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "7e741088fc86b9552ccd5e1c3057126ef1702df2c8d740127a835e5b5870c05e",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "painted_wooden_bench_0.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "18a5f0307afedfd5aecafc867d796764a1b6c14c1d455a9e4e4e130219518f25",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "phone_shop0.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "cd7d5b804a630e521264949da1f979a3366be45680e2d959ecf4852de62d25a7",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "phone_shop1.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "303d62629fdb6a19bb6991a24d7d2f5c3e664b22fe094195318f17f313fe9edc",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "plaster.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "b8ae4b538ca7c7ec426b9544d863802d8d976994d3b13e572ecffd722a8e1d2d",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "plaster_arm.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "b1358688d135c3f013db44de5ff70351863d2222b1ad904e0e6d3e80c2b32486",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "plaster_normal.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "b8057833d6a1b28ee7787463dbe3eb3b1cc552215444832d460326ac4bf52d9e",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "plastic_crate_01.bam",
+    "source": "https://polyhaven.com/models/plastic_crate_01",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "6f135233c67ff90e7e81269f093b11addeafd4218bfa2f86af30d16898e4f3cb",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "plastic_crate_01_0.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "3a00b7c195360fd5b345fa44c7418fa439140cb56158ff3240c297574ed26a31",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "shade.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "2a9df06c74c44219fb59bf08e6e1ef652a24deeacaac57769dd4e4f377f3fa37",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "shrub_02.bam",
+    "source": "https://polyhaven.com/models/shrub_02",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "8b1783f6195607d92c3a1fc261c142cd68bf4b5591b025191d75888fa0d1711e",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "shrub_02_0.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "9c4d53e1fae203dfe47b03f3841d7c218724f04b2fea4a28b462b6a790328522",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "shutter.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "c73725824de1ac4e7dfeb511055b5b25a84ead15bd407a1eab3fb9c71b3e81f0",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "shutter_arm.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "e6479fac5a68489ee3f94cd00cc2491223131c42a600531cfbfea8363471a563",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "shutter_normal.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "76523c1692dc8f942d24651f2a20846b6225e285fb6b3bbc0f080b15bf50b2c6",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign0.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "3db9c7429b603983fb68092b6454d9d7acdc3f523c44c2ecb59c33f17698e0ea",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign1.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "5f433d9edd2d31774c0e12b4efa750f5f8d906178cbb9370a20eb9bc3b126093",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign2.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "6f88c33f9056e017beff53f36f9a05fb8acb528b777418032fabed214845b5bd",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign3.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "a9d921bc67e1f9a4d91b78e154087615ea72588a053b7972726a29f57d2f8225",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign4.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "aa557c87d89403da750739e36cb8645e0c032957b52f35ee9d8a56156571d487",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign5.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "b5a9f7570853896aab5a60323ada723ab88660bbfe74c39f714db02e0b0e6ba6",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign6.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "33bbbb62f109a9f5037b68fd662e793bc4a2ca86aee77f78887b413f235b5b65",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign7.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "2b9e032eb74d5b1577a124d1cb1caf488d1a7c8fb31ed7dcb4d76f6422d97535",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign8.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "d21e2023e704feb570f4d15014baf8009e94bf9905d02db4ee50bfb6eabebd9e",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sign9.png",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "6ea72f3136f6e1a5f3e1d1aea530a14050240cd2c4043d16d592461cba0fd404",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "sky.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "dd433b4c8ac0167d08ccb3f566da8f709d702d711b95afebc4dccd6c03ab5c0f",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "soil.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "1314bfa5ae97892ee3e79f01d858c5d2ecdea8f1d5263e25d2fff9e85a1a24e5",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "soil_arm.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "3dd96e8910f5d7c4818994f17f6ac8519a3718efb30837d7555439814ba5a9e8",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "soil_normal.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "e2d71aaaaae600483dca1bf7f67dabb303be11f46fca7e6632f853a3af6b6983",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "stone.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "ac665c9efc0c86b7fe28e1260b039a8381c316e1d85516bb8a679553ed8a6353",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "stone_arm.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "6d93ab304a64e3883d345422d22c58d833fc79160dd8edb4a7f3e51b525e5b64",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "stone_normal.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "2353b6223c3a428dd379b6e57634dbe913c52608a8ae30f6f7c0ab320c4facd5",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "storm_sky.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "cc1231010309c4ea443a9d05dd8caefee59b245ab75908fe694e1adcc81235b9",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "water.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "34e31b4c61b27d158dd918e5455b7b2860ca750d4262f4486410fe91296cc625",
+    "game_use": "Static game material or sky texture."
+  },
+  {
+    "file": "window_centered_double_01.bam",
+    "source": "https://polyhaven.com/models/window_centered_double_01",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "33acf4fc8b3dcdeb3c74df1db4a1753c94d197cbd6f9cd5df17f17b3c8bed8ea",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "window_centered_large_02.bam",
+    "source": "https://polyhaven.com/models/window_centered_large_02",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "158208847c58baede8a91df5ae5f6f12cf13ebf277ca3850642d62129f96248e",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "window_offset_small_02.bam",
+    "source": "https://polyhaven.com/models/window_offset_small_02",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "1c1fc8076458db6e5fafe47e4171a429192656d148f6114bf0284d552467760b",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "wooden_crate_02.bam",
+    "source": "https://polyhaven.com/models/wooden_crate_02",
+    "license": "CC0 1.0; original Poly Haven asset",
+    "sha256": "8f26a471d5387f3b7dc083b85c9e668dfd48133429685c06d7958b97a4bd2f70",
+    "game_use": "Converted Panda3D prop, not present in the active street scene; model-level visual verification remains open."
+  },
+  {
+    "file": "wooden_crate_02_0.jpg",
+    "source": "Poly Haven, CC0.1.0",
+    "license": "CC0 1.0; Poly Haven material or sky derivative",
+    "sha256": "7028ab70db41515438ba9e4f4fa850086c95c489bda34abcce46c555f78135db",
+    "game_use": "Static game material or sky texture."
+  }
+]

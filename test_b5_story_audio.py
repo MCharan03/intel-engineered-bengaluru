@@ -39,6 +39,7 @@ class FakeTaskMgr:
 class FakeGame:
     def __init__(self):
         self.scene_time=0;self.shot=-1;self.camera=FakeCamera();self.ui=FakeUI();self.voices=[];self.menu_count=0;self.taskMgr=FakeTaskMgr()
+        self.aspect2d=NodePath("fake aspect2d")
     def voice(self,name):self.voices.append(name)
     def menu(self):self.menu_count+=1
 
@@ -65,10 +66,16 @@ class CinematicTests(unittest.TestCase):
     def test_subtitle_helpers_use_existing_dialogue_and_contact_lines(self):
         game=FakeGame()
         self.assertEqual(cinema.dialogue(game,"Meera","The grate is blocked."),"MEERA    /    The grate is blocked.")
-        self.assertIsNotNone(game.b5_subtitle)
-        self.assertEqual(game.taskMgr.tasks["b5_subtitle_expire"][0],3.5)
+        box=game.subtitle_box
+        self.assertTrue(box.visible)
+        self.assertEqual(box.name.getText(),"MEERA")
+        self.assertEqual(box.body.getText(),"The grate is blocked.")
+        self.assertIn("b9 subtitle expiry",game.taskMgr.tasks)
         self.assertEqual(cinema.story_transition(game,"Review the crossing."),"NADI    /    Review the crossing.")
-        self.assertEqual(game.b5_subtitle.getText(),"NADI    /    Review the crossing.")
+        self.assertEqual(box.name.getText(),"NADI")
+        self.assertEqual(box.body.getText(),"Review the crossing.")
+        self.assertEqual(cinema.temporary_subtitle(game,"NADI","   "),"")
+        self.assertFalse(box.visible)
         speaker,line=cinema.contact_dialogue(0)
         self.assertIn("Meera",speaker)
         self.assertIn("jasmine",line)

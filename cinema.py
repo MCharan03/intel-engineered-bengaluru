@@ -45,35 +45,102 @@ def skip_opening(g):
     """Immediately return control to the game's existing menu transition."""
     g.menu()
 
-def temporary_subtitle(g,speaker,line,duration=3.5):
-    """Show a timed bottom-center subtitle, clear of the bottom-left HUD/map."""
-    text=f"{speaker.upper()}    /    {line}"
-    old=getattr(g,"b5_subtitle",None)
-    if old:
-        old.removeNode()
-    old_card=getattr(g,"b5_subtitle_card",None)
-    if old_card:old_card.removeNode()
-    maker=CardMaker("temporary subtitle backplate")
-    maker.setFrame(-.94,.94,-.13,.13)
-    card=g.ui.root.attachNewNode(maker.generate());card.setPos(.42,0,-.70)
-    card.setColor(.025,.055,.062,.88);card.setTransparency(TransparencyAttrib.MAlpha);card.setBin("fixed",4)
-    g.b5_subtitle_card=card
-    node=OnscreenText(parent=g.ui.root,text=text,pos=(.42,-.74),scale=.041,
-                      align=TextNode.ACenter,fg=(.97,.96,.90,1),mayChange=True,
-                      wordwrap=38)
-    node.setBin("fixed",5);g.b5_subtitle=node
-    task_name="b5_subtitle_expire"
-    def expire(task):
-        if getattr(g,"b5_subtitle",None) is node:
-            node.removeNode();g.b5_subtitle=None
-            if getattr(g,"b5_subtitle_card",None):g.b5_subtitle_card.removeNode();g.b5_subtitle_card=None
-        return task.done
-    g.taskMgr.remove(task_name)
-    g.taskMgr.doMethodLater(max(.1,float(duration)),expire,task_name)
-    return text
+def subtitle_payload(speaker,line,width=48):
+    """Normalise a dialogue line; ``None`` means nothing may be drawn."""
+    speaker=" ".join(str(speaker or "").split()).upper()
+    line=" ".join(str(line or "").split())
+    if not line:return None
+    return speaker,SubtitleBox.wrap_rows(line,width)
 
-def dialogue(g, speaker, line, voice=None, duration=3.5):
-    """Show a temporary subtitle and optionally play a bundled voice clip."""
+
+class SubtitleBox:
+    """One bottom-centre dialogue plate: gold speaker, wrapped white line.
+
+    The plate and its text are siblings on ``aspect2d`` so a HUD rebuild cannot
+    detach one from the other, and both skip depth testing so world geometry
+    never hides the words. Text and plate are shown and cleared together, so an
+    empty container can never appear.
+    """
+    WIDTH=1.26
+    WRAP=48
+    TEXT=(.97,.96,.9,1)
+    NAME=(1,.79,.48,1)
+
+    def __init__(self,app):
+        self.app=app
+        self.root=app.aspect2d.attachNewNode("dialogue subtitle")
+        self.root.setBin("fixed",40)
+        self.root.setDepthTest(False);self.root.setDepthWrite(False)
+        maker=CardMaker("dialogue plate")
+        maker.setFrame(0,self.WIDTH,0,-1)
+        self.card=self.root.attachNewNode(maker.generate())
+        self.card.setColor(.02,.055,.062,.93)
+        self.card.setTransparency(TransparencyAttrib.MAlpha)
+        self.card.setBin("fixed",39)
+        self.card.setDepthTest(False);self.card.setDepthWrite(False)
+        self.name=OnscreenText(parent=self.root,text="",pos=(.05,-.062),scale=.044,
+                               align=TextNode.ALeft,fg=self.NAME,mayChange=True)
+        self.name.setBin("fixed",41);self.name.setDepthTest(False);self.name.setDepthWrite(False)
+        self.body=OnscreenText(parent=self.root,text="",pos=(.05,-.128),scale=.047,
+                               align=TextNode.ALeft,fg=self.TEXT,mayChange=True,wordwrap=self.WRAP)
+        self.body.setBin("fixed",41);self.body.setDepthTest(False);self.body.setDepthWrite(False)
+        self.root.hide();self.visible=False
+
+    @staticmethod
+    def wrap_rows(text,width):
+        rows=[];row=""
+        for word in text.split():
+            if row and len(row)+len(word)+1>width:rows.append(row);row=word
+            else:row=(row+" "+word).strip()
+        if row:rows.append(row)
+        return rows
+
+    def show(self,speaker,line,duration=None):
+        payload=subtitle_payload(speaker,line,self.WRAP)
+        if payload is None:
+            self.clear();return ""
+        speaker,rows=payload
+        line=" ".join(str(line).split())
+        height=.105+.066*len(rows)
+        self.root.setPos(-self.WIDTH*.5,0,-.965+height)
+        self.card.setScale(1,1,height)
+        self.name.setText(speaker)
+        self.body.setText("\n".join(rows))
+        self.root.show();self.visible=True
+        seconds=float(duration) if duration else max(4.0,min(9.5,.075*len(line)))
+        task="b9 subtitle expiry"
+        self.app.taskMgr.remove(task)
+        self.app.taskMgr.doMethodLater(seconds,self._expire,task)
+        return line
+
+    def clear(self):
+        if not self.visible:return
+        self.root.hide();self.visible=False
+        self.name.setText("");self.body.setText("")
+
+    def _expire(self,task):
+        self.clear()
+        return task.done
+
+def subtitle_box(g):
+    box=getattr(g,"subtitle_box",None)
+    if box is None:
+        box=SubtitleBox(g);g.subtitle_box=box
+    return box
+
+def temporary_subtitle(g,speaker,line,duration=None):
+    """Show a timed bottom-centre subtitle; empty lines never draw a plate."""
+    text=subtitle_box(g).show(speaker,line,duration)
+    if not text:return ""
+    return f"{' '.join(str(speaker).split()).upper()}    /    {text}"
+
+def clear_subtitle(g):
+    """Remove the subtitle plate and its text together."""
+    box=getattr(g,"subtitle_box",None)
+    if box:box.clear()
+
+def dialogue(g, speaker, line, voice=None, duration=None):
+    """Show a subtitle and optionally play a bundled voice clip."""
     text=temporary_subtitle(g,speaker,line,duration)
     if voice:
         g.voice(voice)
@@ -132,7 +199,7 @@ def ending_camera(g):
     if g.shot!=shot:
         g.shot=shot;g.original=shot==0;g.future_view=shot<2
         g.apply_world();g.epoch=-1
-        u=g.ui;u.reset();u.panel(-1.78,-.57,3.56,.43,(.018,.054,.067,.91))
+        u=g.ui;u.reset();u.panel(-1.78,-.57,3.56,.43,(.018,.054,.067,1.0))
         a,b=[g.result[key] for key in ("baseline","improved")]
         title=["Lake Road before the works","The same storm, after your decisions","Six weeks later","A better city is not imagined. It is engineered."][shot]
         u.label("t",title,-1.56,-.72,.074,bold=True)

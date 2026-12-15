@@ -192,11 +192,11 @@ class World:
         self.sky=m.finish("Monsoon sky")
         self.sky.setLightOff();self.sky.setFogOff();self.sky.setDepthWrite(False);self.sky.setBin("background",0)
         # Keep daylight street sightlines clear; monsoon weather raises fog later.
-        self.fog=Fog("morning humidity");self.fog.setColor(.76,.79,.76);self.fog.setExpDensity(.00165)
+        self.fog=Fog("morning humidity");self.fog.setColor(.74,.78,.76);self.fog.setExpDensity(.00135)
         self.render.setFog(self.fog)
-        self.sun=DirectionalLight("eastern sun");self.sun.setColor((1.02,.93,.78,1))
+        self.sun=DirectionalLight("eastern sun");self.sun.setColor((1.08,.96,.78,1))
         src=self.root.attachNewNode(self.sun);src.setHpr(-52,-43,0);self.render.setLight(src)
-        self.fill=AmbientLight("skylight");self.fill.setColor((.53,.57,.59,1));self.render.setLight(self.root.attachNewNode(self.fill))
+        self.fill=AmbientLight("skylight");self.fill.setColor((.49,.54,.58,1));self.render.setLight(self.root.attachNewNode(self.fill))
 
     def _ground(self,m,x0,x1,y0,y1,c,tex,off=0,scale=3):
         nx=max(1,math.ceil((x1-x0)/2));ny=max(1,math.ceil((y1-y0)/2))
@@ -563,9 +563,9 @@ class World:
         self.restored=bool(restored)
         # Storm is a visual state; rainfall forcing and water depths stay in science.py.
         k=max(0,min(1,wetness))
-        base_sun=(1.04,.78,.55) if self.restored else (1.02,.91,.75)
-        base_fill=(.43,.51,.61) if self.restored else (.49,.56,.67)
-        storm_sun=(.43,.49,.54);storm_fill=(.49,.54,.57)
+        base_sun=(1.10,.82,.57) if self.restored else (1.08,.96,.78)
+        base_fill=(.40,.48,.58) if self.restored else (.46,.53,.64)
+        storm_sun=(.36,.43,.50);storm_fill=(.43,.49,.53)
         blend=lambda a,b,t:tuple(x+(y-x)*t for x,y in zip(a,b))
         speed=1-math.exp(-dt*1.65)
         desired_sun=blend(base_sun,storm_sun,k)
@@ -579,9 +579,9 @@ class World:
         if changed:
             self.sky.setColorScale(*sky_col,1)
             self.sky.setTexture(self.storm_sky if k>.38 else self.clear_sky,1)
-            fog_target=blend((.76,.79,.78),(.50,.57,.61),k)
+            fog_target=blend((.74,.78,.76),(.42,.50,.55),k)
             self.fog.setColor(*fog_target)
-            self.fog.setExpDensity(.00165+k*.0068)
+            self.fog.setExpDensity(.00135+k*.0072)
         if changed and not self.road.isEmpty():
             # Wet sheen is restrained and confined to the road material response.
             self.road.setColorScale(1-k*.16,1-k*.14,1-k*.10,1)

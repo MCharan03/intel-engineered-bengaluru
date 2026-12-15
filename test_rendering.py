@@ -52,7 +52,7 @@ class RenderingChecks(unittest.TestCase):
         world.road=Road();world.road_material=Asphalt()
         world.update(.1,.5,False)
         self.assertGreater(world.weather_time,0)
-        self.assertAlmostEqual(world.sun.color.x,1+(.725-1)*(1-__import__('math').exp(-.165)),places=5)
+        self.assertAlmostEqual(world.sun.color.x,1+(.72-1)*(1-__import__('math').exp(-.165)),places=5)
         self.assertGreater(world.road_material.shininess,20)
         storm_density=world.fog.density
         world.update(.1,0,True)

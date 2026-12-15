@@ -10,17 +10,36 @@ from __future__ import annotations
 import math
 import numpy as np
 
-from panda3d.core import GeomNode, GeomVertexReader, LineSegs, Texture, TransparencyAttrib
+from panda3d.core import (Geom, GeomNode, GeomTriangles, GeomVertexData, GeomVertexFormat,
+    GeomVertexReader, GeomVertexWriter, LineSegs, Texture, TransparencyAttrib)
 from direct.gui.OnscreenImage import OnscreenImage
 from direct.gui.OnscreenText import OnscreenText
 from panda3d.core import TextNode
 
 
 PALETTE = {
-    "asphalt": (68, 76, 72), "water": (55, 120, 130), "stone": (119, 123, 106),
-    "soil": (103, 105, 81), "plaster": (143, 139, 119), "brick": (140, 99, 77),
-    "glass": (91, 119, 120), "shutter": (101, 104, 92), "sky": (18, 31, 34),
+    "asphalt": (52, 59, 57), "water": (42, 99, 112), "stone": (92, 96, 82),
+    "soil": (78, 80, 60), "plaster": (112, 107, 90), "brick": (120, 79, 60),
+    "glass": (70, 96, 100), "shutter": (78, 81, 70), "sky": (18, 31, 34),
 }
+
+
+def player_arrow_geom(name, colour, size=.048):
+    """Filled triangle that points up the screen (+Z) at zero rotation."""
+    data = GeomVertexData(name, GeomVertexFormat.getV3c4(), Geom.UHStatic)
+    vertex = GeomVertexWriter(data, "vertex")
+    colour_writer = GeomVertexWriter(data, "color")
+    for x, z in ((0, size * .62), (-size * .50, -size * .54), (size * .50, -size * .54)):
+        vertex.addData3(x, 0, z)
+        colour_writer.addData4(*colour)
+    triangles = GeomTriangles(Geom.UHStatic)
+    triangles.addVertices(0, 1, 2)
+    triangles.closePrimitive()
+    geom = Geom(data)
+    geom.addPrimitive(triangles)
+    node = GeomNode(name)
+    node.addGeom(geom)
+    return node
 
 
 class DistrictMap:
@@ -58,6 +77,9 @@ class DistrictMap:
     def _make_texture(self, pixels, name):
         texture=Texture(name)
         texture.setup2dTexture(self.size,self.size,Texture.TUnsignedByte,Texture.FRgba)
+        # The framebuffer is sRGB, so the map must be tagged as sRGB colour data.
+        # Without this the ramp is encoded twice and the map looks washed out.
+        texture.setFormat(Texture.F_srgb_alpha)
         texture.setRamImage(bytes(pixels))
         texture.setMinfilter(Texture.FTLinearMipmapLinear)
         texture.setMagfilter(Texture.FTLinear)
@@ -168,11 +190,38 @@ class MinimapOverlay:
                                    scale=(self.radius, 1, self.radius))
         self.image.setTransparency(TransparencyAttrib.MAlpha)
         self.image.setBin("fixed", 3)
+        self.image.setDepthTest(False)
+        self.image.setDepthWrite(False)
+        self.visible = True
+        # A dark disc behind the marker keeps it readable over pale roads.
+        disc_size = 64
+        disc = bytearray(disc_size * disc_size * 4)
+        for py in range(disc_size):
+            for px in range(disc_size):
+                dx = (px + .5) / disc_size - .5
+                dz = (py + .5) / disc_size - .5
+                if dx * dx + dz * dz <= .25 * .25:
+                    index = (py * disc_size + px) * 4
+                    disc[index:index + 4] = bytes((8, 7, 5, 190))
+        self.arrow_back = Texture("player marker plate")
+        self.arrow_back.setup2dTexture(disc_size, disc_size, Texture.TUnsignedByte, Texture.FRgba)
+        self.arrow_back.setRamImage(bytes(disc))
+        self.arrow_plate = OnscreenImage(image=self.arrow_back, parent=self.root,
+                                         pos=(self.center[0], 0, self.center[1]),
+                                         scale=(.062, 1, .062))
+        self.arrow_plate.setTransparency(TransparencyAttrib.MAlpha)
+        self.arrow_plate.setBin("fixed", 6)
+        self.arrow_plate.setDepthTest(False); self.arrow_plate.setDepthWrite(False)
+        self.arrow = self.root.attachNewNode(player_arrow_geom("player heading arrow", (.46, 1.0, .74, 1)))
+        self.arrow.setPos(self.center[0], 0, self.center[1])
+        self.arrow.setBin("fixed", 7)
+        self.arrow.setDepthTest(False); self.arrow.setDepthWrite(False)
         self.route_node = self.root.attachNewNode("gps route")
-        self.player = OnscreenText(parent=self.root, text="^", pos=(0, 0),
+        self.player = OnscreenText(parent=self.root, text="", pos=(0, 0),
                                   scale=.031, align=TextNode.ACenter,
                                    fg=(.40, 1.0, .78, 1))
         self.player.setBin("fixed", 6)
+        self.player.hide()
         # Thin ring so the circular map reads against bright street textures.
         ring = LineSegs("minimap rim")
         ring.setThickness(2.0)
@@ -190,6 +239,8 @@ class MinimapOverlay:
                                   scale=.029, align=TextNode.ACenter,
                                   fg=(.9, .91, .83, .95))
         self.north.setBin("fixed", 6)
+        self.north.setShadow((.02, .04, .04, .9))
+        self.north.setDepthTest(False); self.north.setDepthWrite(False)
         self._route_key = None
         self._markers = []
         self._projection_key = None
@@ -200,6 +251,7 @@ class MinimapOverlay:
                                                    Texture.TUnsignedByte,Texture.FRgba)
             self._oriented_texture.setMinfilter(Texture.FTLinear)
             self._oriented_texture.setMagfilter(Texture.FTLinear)
+            self._oriented_texture.setFormat(Texture.F_srgb_alpha)
             self.image.setTexture(self._oriented_texture,1)
 
     def _screen(self, point, position=None, heading=0):
@@ -226,6 +278,7 @@ class MinimapOverlay:
                                                    Texture.TUnsignedByte,Texture.FRgba)
             self._oriented_texture.setMinfilter(Texture.FTLinear)
             self._oriented_texture.setMagfilter(Texture.FTLinear)
+            self._oriented_texture.setFormat(Texture.F_srgb_alpha)
             self.image.setTexture(self._oriented_texture,1)
         else:
             self.image.setTexture(self.map.texture,1)
@@ -265,7 +318,17 @@ class MinimapOverlay:
         sx, sz = ((self.center[0],self.center[1]) if self.heading_up else self._screen(position))
         self.player.setPos(sx, sz)
         self.player.setR(0 if self.heading_up else -float(heading))
-        self.north.setR(-float(heading) if self.heading_up else 0)
+        self.arrow.setPos(sx, 0, sz)
+        self.arrow.setR(0 if self.heading_up else -float(heading))
+        self.arrow_plate.setPos(sx, 0, sz)
+        if self.heading_up:
+            angle = math.radians(float(heading))
+            self.north.setPos(self.center[0] - math.sin(angle) * self.radius * .90,
+                              self.center[1] + math.cos(angle) * self.radius * .90)
+            self.north.setR(0)
+        else:
+            self.north.setPos(self.center[0], self.center[1] + self.radius - .025)
+            self.north.setR(0)
         route_key = tuple((round(p[0],2),round(p[1],2)) for p in route)
         if route_key != self._route_key or projection_changed:
             self.route_node.node().removeAllChildren()
@@ -296,9 +359,11 @@ class MinimapOverlay:
                 mx,mz=self._screen((x,y),position,heading)
                 if not self._inside_circle((mx,mz)):
                     continue
-                node=OnscreenText(parent=self.root,text=label or "•",pos=(mx,mz),
-                                  scale=.022,align=TextNode.ACenter,fg=(1,.78,.38,1))
-                node.setBin("fixed",6);self._marker_nodes.append(node)
+                node = OnscreenText(parent=self.root, text=label or "•", pos=(mx, mz),
+                                  scale=.024, align=TextNode.ACenter, fg=(1,.85,.45,1))
+                node.setShadow((.02, .04, .04, .95))
+                node.setDepthTest(False); node.setDepthWrite(False)
+                node.setBin("fixed", 6); self._marker_nodes.append(node)
             self._markers=markers
         elif projection_changed:
             for marker,node in zip(markers,self._marker_nodes):
@@ -309,10 +374,21 @@ class MinimapOverlay:
                 node.setPos(mx,mz)
 
     def show(self):
+        self.visible = True
         self.root.show()
 
     def hide(self):
+        self.visible = False
         self.root.hide()
+
+    def setVisible(self, visible):
+        """Single policy hook so modal screens never keep the map on top."""
+        if bool(visible) == self.visible:
+            return
+        if visible:
+            self.show()
+        else:
+            self.hide()
 
     def destroy(self):
         self.root.removeNode()

@@ -1,0 +1,282 @@
+{
+  "license": "CC0 1.0 Universal, as stated on Mint asset pages",
+  "creator": "Mint Modeler-generated; no individual artist credited on the listed pages",
+  "redistribution": "CC0 permits modification and redistribution; no attribution required",
+  "assets": [
+    {
+      "name": "Indian Auto Rickshaw",
+      "source_url": "https://mint.gg/free-3d-models/indian-auto-rickshaw",
+      "original_author": "Mint Modeler-generated; no individual artist credited on the listed pages",
+      "license": "CC0 1.0 Universal",
+      "source_format": "GLB (binary glTF 2.0)",
+      "source_texture_resolution": "three embedded textures; original per-texture resolution not published on the page",
+      "baked_texture_resolution": "1024 x 1024 base-color atlas",
+      "source_triangles": 19616,
+      "source_file_bytes": 1578276,
+      "optimized_triangles": 12749,
+      "lod_triangles": [
+        {
+          "name": "indian-auto-rickshaw_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6374
+        },
+        {
+          "name": "indian-auto-rickshaw_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2549
+        }
+      ],
+      "conversion": "Blender 5.3.1; 0.65 base decimation; UVs validated; base color baked; LOD ratios 0.5 and 0.2; GLB export",
+      "local_files": [
+        {
+          "path": "assets/vehicles/source/indian-auto-rickshaw.glb",
+          "bytes": 1578276,
+          "sha256": "4061fbc6d8c1daff36f5b1caf4a606a56695059c043f68668424b5e2ef842a6f"
+        },
+        {
+          "path": "assets/vehicles/blender/indian-auto-rickshaw_optimized.glb",
+          "bytes": 1856400,
+          "sha256": "75d1cd1e4ef662c8376f66b277d00bf83eaa06c480738132b5af32aebf4ee44a"
+        },
+        {
+          "path": "assets/vehicles/blender/indian-auto-rickshaw_LOD1.glb",
+          "bytes": 1675496,
+          "sha256": "bddb3676b8f980351a6154104ef5bed0a97c601aba7caef283673c87ea0b5f7d"
+        },
+        {
+          "path": "assets/vehicles/blender/indian-auto-rickshaw_LOD2.glb",
+          "bytes": 1447296,
+          "sha256": "81082f988ffc4d6f3c8a8c76812ffab2f4d198d889bb83d4a9f08d65bc09f786"
+        },
+        {
+          "path": "assets/vehicles/blender/indian-auto-rickshaw_mesh_basecolor_0.png",
+          "bytes": 839600,
+          "sha256": "c879d2e8232f0c9b549f23b23f6971a88bca5688727de7eed6ad42963d61d217"
+        }
+      ]
+    },
+    {
+      "name": "Low Poly Auto Rickshaw",
+      "source_url": "https://mint.gg/free-3d-models/low-poly-auto-rickshaw",
+      "original_author": "Mint Modeler-generated; no individual artist credited on the listed pages",
+      "license": "CC0 1.0 Universal",
+      "source_format": "GLB (binary glTF 2.0)",
+      "source_texture_resolution": "three embedded textures; original per-texture resolution not published on the page",
+      "baked_texture_resolution": "1024 x 1024 base-color atlas",
+      "source_triangles": 19018,
+      "source_file_bytes": 1484284,
+      "optimized_triangles": 12360,
+      "lod_triangles": [
+        {
+          "name": "low-poly-auto-rickshaw_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6180
+        },
+        {
+          "name": "low-poly-auto-rickshaw_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2472
+        }
+      ],
+      "conversion": "Blender 5.3.1; 0.65 base decimation; UVs validated; base color baked; LOD ratios 0.5 and 0.2; GLB export",
+      "local_files": [
+        {
+          "path": "assets/vehicles/source/low-poly-auto-rickshaw.glb",
+          "bytes": 1484284,
+          "sha256": "99d71f8577e824eb98e04f8c55d3d75292cbc23a71c1e1f9cbf6ffeba954b9ac"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-auto-rickshaw_optimized.glb",
+          "bytes": 1939388,
+          "sha256": "2bdcdc0bfd226313e1fc3d5b8b1b06d7a8342fd29e38149d4335ad56fe314e96"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-auto-rickshaw_LOD1.glb",
+          "bytes": 1789892,
+          "sha256": "07d6f1f13c8c7d40588d02be8c01615351c087dbf530b191fc2a01225f7474ef"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-auto-rickshaw_LOD2.glb",
+          "bytes": 1627672,
+          "sha256": "2335972549e1e6f66d8e7c0631d32a681f6376f610f33ca290afa710c7f888fc"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-auto-rickshaw_mesh_basecolor_0.png",
+          "bytes": 1030204,
+          "sha256": "e521aaaad9547c692647db0e646165493c3aa1bb3d4e8ad11893e25913b7f014"
+        }
+      ]
+    },
+    {
+      "name": "Low Poly City Bus",
+      "source_url": "https://mint.gg/free-3d-models/low-poly-city-bus",
+      "original_author": "Mint Modeler-generated; no individual artist credited on the listed pages",
+      "license": "CC0 1.0 Universal",
+      "source_format": "GLB (binary glTF 2.0)",
+      "source_texture_resolution": "three embedded textures; original per-texture resolution not published on the page",
+      "baked_texture_resolution": "1024 x 1024 base-color atlas",
+      "source_triangles": 19654,
+      "source_file_bytes": 1381228,
+      "optimized_triangles": 12774,
+      "lod_triangles": [
+        {
+          "name": "low-poly-city-bus_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6387
+        },
+        {
+          "name": "low-poly-city-bus_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2554
+        }
+      ],
+      "conversion": "Blender 5.3.1; 0.65 base decimation; UVs validated; base color baked; LOD ratios 0.5 and 0.2; GLB export",
+      "local_files": [
+        {
+          "path": "assets/vehicles/source/low-poly-city-bus.glb",
+          "bytes": 1381228,
+          "sha256": "aab3be41b96f02a32639f9d449d9eccef54a5007543b9eec2ae284bcd874509d"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-city-bus_optimized.glb",
+          "bytes": 1710336,
+          "sha256": "03b95ec0048903cce2613ae1ed7d8db844ec966e45693d1894b1ea54e9d81de7"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-city-bus_LOD1.glb",
+          "bytes": 1560628,
+          "sha256": "1db8c38254a80304d375fc6aacc2f82c30b38314533170cbae2817fed52c0a0e"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-city-bus_LOD2.glb",
+          "bytes": 1397752,
+          "sha256": "f1d90ff151b62ad66ede629a6c7554796a07dfab19ef54e6de24d71c48274cb4"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-city-bus_mesh_basecolor_0.png",
+          "bytes": 861914,
+          "sha256": "15ae8b8adadd7af04c9fd1b3b19e3dc8a50988044192684bb2692c7c5bd7ae0d"
+        }
+      ]
+    },
+    {
+      "name": "Low Poly Sedan",
+      "source_url": "https://mint.gg/free-3d-models/low-poly-sedan",
+      "original_author": "Mint Modeler-generated; no individual artist credited on the listed pages",
+      "license": "CC0 1.0 Universal",
+      "source_format": "GLB (binary glTF 2.0)",
+      "source_texture_resolution": "three embedded textures; original per-texture resolution not published on the page",
+      "baked_texture_resolution": "1024 x 1024 base-color atlas",
+      "source_triangles": 19548,
+      "source_file_bytes": 1345920,
+      "optimized_triangles": 12706,
+      "lod_triangles": [
+        {
+          "name": "low-poly-sedan_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6352
+        },
+        {
+          "name": "low-poly-sedan_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2541
+        }
+      ],
+      "conversion": "Blender 5.3.1; 0.65 base decimation; UVs validated; base color baked; LOD ratios 0.5 and 0.2; GLB export",
+      "local_files": [
+        {
+          "path": "assets/vehicles/source/low-poly-sedan.glb",
+          "bytes": 1345920,
+          "sha256": "05fb791ebc975bfec2d0d39d9e93c1343496ecc1f918a0f63a898ecd32c9250b"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-sedan_optimized.glb",
+          "bytes": 1640756,
+          "sha256": "abb7b95562bf1805f852f499c18504b92c3645e8a3c0f17603a76c3b6b85dd6c"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-sedan_LOD1.glb",
+          "bytes": 1493032,
+          "sha256": "12998daeb5006e13b83af68589f0da08051e8bf671e5418acd02a2184fd774e9"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-sedan_LOD2.glb",
+          "bytes": 1351828,
+          "sha256": "0427b9ee5ee7de23bab0788ea2211abd545dbb12eda12ea0d0eb47a62a7e298e"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-sedan_mesh_basecolor_0.png",
+          "bytes": 765390,
+          "sha256": "9e042abc9ecd38378bef9f2ccf57981149b1a768e3c297a989fc1e3b7414b80f"
+        }
+      ]
+    },
+    {
+      "name": "Low Poly Scooter",
+      "source_url": "https://mint.gg/free-3d-models/low-poly-scooter",
+      "original_author": "Mint Modeler-generated; no individual artist credited on the listed pages",
+      "license": "CC0 1.0 Universal",
+      "source_format": "GLB (binary glTF 2.0)",
+      "source_texture_resolution": "three embedded textures; original per-texture resolution not published on the page",
+      "baked_texture_resolution": "1024 x 1024 base-color atlas",
+      "source_triangles": 19894,
+      "source_file_bytes": 1339312,
+      "optimized_triangles": 12930,
+      "lod_triangles": [
+        {
+          "name": "low-poly-scooter_Mesh_LOD1",
+          "ratio": 0.5,
+          "triangles": 6465
+        },
+        {
+          "name": "low-poly-scooter_Mesh_LOD2",
+          "ratio": 0.2,
+          "triangles": 2586
+        }
+      ],
+      "conversion": "Blender 5.3.1; 0.65 base decimation; UVs validated; base color baked; LOD ratios 0.5 and 0.2; GLB export",
+      "local_files": [
+        {
+          "path": "assets/vehicles/source/low-poly-scooter.glb",
+          "bytes": 1339312,
+          "sha256": "ea7ccb1804ce41b3703e76da7df9774f2276e5c4fcd5148af5303562bad9612c"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-scooter_optimized.glb",
+          "bytes": 1751896,
+          "sha256": "31403e2a978cb489309d71bf18bc84ee2f5f72b327fd57842a0cafac6acef6f4"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-scooter_LOD1.glb",
+          "bytes": 1593040,
+          "sha256": "9219e917df66f1e1ce31719d676bfc419cf4c3938062d4c855277fe5f70718a5"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-scooter_LOD2.glb",
+          "bytes": 1439232,
+          "sha256": "d99df96b7be97d9562114dd4cf7f30fa56be43c5a5ba4488d81266063abfcaa5"
+        },
+        {
+          "path": "assets/vehicles/blender/low-poly-scooter_mesh_basecolor_0.png",
+          "bytes": 914153,
+          "sha256": "eb19d4aa422d444f78cef99a4d0a0ed3d0215acc66f2f32f9737929b30669caf"
+        }
+      ]
+    }
+  ],
+  "runtime_reconstruction": {
+    "config": "assets/vehicles/vehicle-config.json",
+    "asset_space": {
+      "up_axis": "+Z",
+      "forward_axis": "-Y",
+      "width_axis": "X"
+    },
+    "panda_game_space": {
+      "up_axis": "+Z",
+      "forward_axis": "+Y",
+      "asset_heading_correction_degrees": 180
+    },
+    "wheel_rigs": "The optimized GLBs contain one static mesh each. Traffic uses renderer-safe articulated Panda meshes with independently rotating wheel and rim nodes; per-asset Blender conversion outputs remain available for inspection and future PBR renderer paths.",
+    "traffic_motion": "Two opposing road lanes follow +Y / -Y, respect a wrap-safe 8 m headway, stop at crossings, and scale speed under monsoon conditions."
+  }
+}

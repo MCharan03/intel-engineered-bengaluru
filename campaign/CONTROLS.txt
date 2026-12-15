@@ -1,0 +1,25 @@
+INTEL Engineered BENGALURU — Operation Monsoon
+Controls
+
+Move            WASD
+Camera          Mouse (move)  ·  Wheel zoom on map  ·  Q shoulder switch
+Run             Shift (hold)
+Use tool        Hold E near a highlighted target. Release E to cancel.
+                Progress shows as a percentage. You can retry after a cancel.
+Tools           1 Rake  ·  2 Waste sack  ·  3 Shovel  ·  4 Pump  ·  5 NADI scanner
+                Locked tools show "(locked)" in the bar. A tool that a target needs
+                is named in the prompt. Wrong tool = prompt says which key to press.
+NADI scan       V — toggle depth vision card (gameplay depth + solver depth side by side)
+NADI centre     TAB — scientific solver, OpenVINO scenarios (Intel CPU / GPU)
+Compare         B — switch solver baseline / improved view
+Map             M — campaign map with GPS route and mission markers. M or ESC closes.
+                    Arrow keys pan. Mouse wheel zooms.
+Skip cinematic  SPACE
+Pause           ESC — resume / settings / restart mission / campaign menu
+Save            ESC pause saves automatically. F5 also saves.
+Restart         R (on results) or ESC → 3 in pause
+Settings        Menu key 6, or ESC → 2 in pause. Key 4 toggles reduced flash.
+
+Prompts appear only for a valid target within reach (2.6 m). A ring marks the target.
+If the prompt names a tool you do not hold, press the number shown first.
+Completed targets cannot be used again and give no second reward.
